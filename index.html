@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FREE MONEY CALCULATOR</title>
     <style>
-        /* Global */
         *{box-sizing:border-box}
         body{
             margin:0;
@@ -13,7 +12,6 @@
             background:repeating-linear-gradient(45deg,#fff700 0 18px,#ff8b00 18px 36px);
             color:#151515;
         }
-        /* Ticker */
         .ticker{
             overflow:hidden;
             padding:10px;
@@ -24,15 +22,8 @@
             text-transform:uppercase;
             text-shadow:2px 2px #000;
         }
-        .ticker span{
-            display:inline-block;
-            animation:scroll 17s linear infinite;
-        }
-        @keyframes scroll{
-            from{transform:translateX(100vw)}
-            to{transform:translateX(-100%)}
-        }
-        /* Header */
+        .ticker span{display:inline-block;animation:scroll 17s linear infinite}
+        @keyframes scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
         header{
             padding:24px 12px;
             text-align:center;
@@ -46,7 +37,6 @@
             font-size:clamp(2rem,8vw,4rem);
             transform:rotate(-2deg);
         }
-        /* Layout */
         .layout{
             width:min(1100px,94%);
             margin:24px auto;
@@ -60,7 +50,6 @@
             .ad{transform:none}
             .calculator{order:-1}
         }
-        /* Ads */
         .ad{
             padding:18px;
             text-align:center;
@@ -82,7 +71,6 @@
             box-shadow:3px 3px #111;
         }
         .ad button:hover{background:#00c41a}
-        /* Calculator */
         .calculator{
             padding:18px;
             border:7px ridge #444;
@@ -90,10 +78,7 @@
             background:#f3f3f3;
             box-shadow:9px 9px 0 #111;
         }
-        .calculator h2{
-            margin:0 0 12px;
-            text-align:center;
-        }
+        .calculator h2{margin:0 0 12px;text-align:center}
         #display{
             width:100%;
             height:66px;
@@ -121,12 +106,7 @@
         .keys .operator{background:#ffc04a}
         .keys .clear{background:#ff7070}
         .keys .equals{background:#62ec72}
-        /* Footer */
-        footer{
-            padding:14px;
-            text-align:center;
-            font-weight:bold;
-        }
+        footer{padding:14px;text-align:center;font-weight:bold}
     </style>
 </head>
 <body>
@@ -139,15 +119,8 @@
 </header>
 
 <main class="layout">
-    <!-- Ad 1 -->
-    <aside class="ad" id="ad1">
-        <h2>WIN A GOLDEN LAMBO!!!</h2>
-        <p>Our totally real computer selected YOU! Probably!</p>
-        <button id="winLambo">CLICK FOR INSTANT RICHES</button>
-        <p>⭐⭐⭐⭐⭐<br>"I clicked nothing and got exactly that." — A satisfied person</p>
-    </aside>
+    <aside class="ad" id="adSlot1"></aside>
 
-    <!-- Calculator -->
     <section class="calculator" aria-label="Calculator">
         <h2>🧮 The Actual Calculator</h2>
         <input id="display" aria-label="Calculator display" value="0" readonly>
@@ -179,109 +152,121 @@
         </div>
     </section>
 
-    <!-- Ad 2 -->
-    <aside class="ad" id="ad2">
-        <h2>URGENT!!!</h2>
-        <p>Your calculator may be eligible for a FREE vacation!</p>
-        <button id="winVacation">CLAIM YOUR PRIZE!!!</button>
-        <p>Limited time offer</p>
-    </aside>
+    <aside class="ad" id="adSlot2"></aside>
 </main>
 
 <footer>© Totally Not A Bank</footer>
 
 <script>
-/* ---------------- Calculator Logic ---------------- */
+/* ---------------- Calculator ---------------- */
 const display = document.getElementById('display');
-let current = '0';
+let curr = '0';
+function upd(){display.value = curr;}
 
-function update() { display.value = current; }
-
-document.querySelectorAll('.keys button').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const action = btn.dataset.action;
-        const value  = btn.dataset.value;
-
-        if (action === 'clear') {
-            current = '0';
-        } else if (action === 'backspace') {
-            current = current.slice(0, -1) || '0';
-        } else if (action === 'sign') {
-            if (current !== '0') current = (current.charAt(0) === '-') ? current.slice(1) : '-' + current;
-        } else if (action === 'equals') {
-            try {
-                // replace ÷ and × with proper symbols for eval
-                const expr = current.replace(/÷/g, '/').replace(/×/g, '*');
-                current = eval(expr).toString();
-            } catch {
-                current = 'ERROR';
-                setTimeout(() => { current = '0'; update(); }, 1000);
-                update();
-                return;
-            }
-        } else if (value) {
-            if (current === '0' && value !== '.') current = value;
-            else current += value;
+document.querySelectorAll('.keys button').forEach(b=>{
+    b.addEventListener('click',()=>{
+        const act = b.dataset.action;
+        const val = b.dataset.value;
+        if(act==='clear'){curr='0';}
+        else if(act==='backspace'){curr=curr.slice(0,-1)||'0';}
+        else if(act==='sign'){
+            if(curr!=='0') curr = (curr[0]==='-')?curr.slice(1):'-'+curr;
         }
-        update();
+        else if(act==='equals'){
+            try{
+                const expr = curr.replace(/÷/g,'/').replace(/×/g,'*');
+                curr = eval(expr).toString();
+            }catch{
+                curr='ERROR';
+                setTimeout(()=>{curr='0';upd();},1000);
+                upd();return;
+            }
+        }
+        else if(val){
+            if(curr==='0' && val!=='.') curr = val;
+            else curr += val;
+        }
+        upd();
     });
 });
 
-/* ---------------- Fake Ad Behaviour ---------------- */
-function promptInfo() {
-    alert("Thanks for your interest! Please provide some info:");
-    const email = prompt("Enter your email address:");
-    const phone = prompt("Enter your phone number:");
-    if (email || phone) alert("Got it! We’ll be in touch.");
+/* ---------------- Fake‑Ad Behaviour ---------------- */
+function promptInfo(){
+    alert('Thanks for your interest! Please provide some info:');
+    const email = prompt('Enter your email address:');
+    const phone = prompt('Enter your phone number:');
+    if(email||phone) alert('Got it! We’ll be in touch.');
 }
 
-/* General (non‑download) ads */
-document.getElementById('winLambo').addEventListener('click', promptInfo);
-document.getElementById('winVacation').addEventListener('click', promptInfo);
-
-/* ---------------- Rotating Ads (optional) ---------------- */
-/* If you want more than two ads, add them to the `ads` array and
-   the script below will rotate them every 10 seconds. */
+/* ---------------- Ads ---------------- */
 const ads = [
-    {title:"WIN A GOLDEN LAMBO!!!",text:"Our totally real computer selected YOU! Probably!",download:false},
-    {title:"URGENT!!!",text:"Your calculator may be eligible for a FREE vacation!",download:false},
-    // Add more ad objects here (max 60) …
+    // 13 download ads
+    {title:'WIN A GOLDEN LAMBO!!!',text:'Our totally real computer selected YOU! Probably!',download:true},
+    {title:'FREE CRYPTO MINER',text:'Earn passive income with our empty miner!',download:true},
+    {title:'FREE ANTIVIRUS',text:'Protect your PC with our 100% free AV!',download:true},
+    {title:'FREE VPN',text:'Browse anonymously with our free VPN!',download:true},
+    {title:'FREE SYSTEM OPTIMIZER',text:'Boost performance by 300% today!',download:true},
+    {title:'FREE GAME',text:'Download the latest game for free!',download:true},
+    {title:'FREE MUSIC APP',text:'Unlimited music, no ads, free download!',download:true},
+    {title:'FREE MOVIE STREAMER',text:'Stream movies without limits – download now!',download:true},
+    {title:'FREE FILE RECOVERY',text:'Recover lost files instantly – free tool!',download:true},
+    {title:'FREE DISK CLEANER',text:'Clean your hard drive with one click!',download:true},
+    {title:'FREE DRIVER UPDATER',text:'Keep drivers up‑to‑date automatically!',download:true},
+    {title:'FREE PASSWORD MANAGER',text:'Securely store passwords for free!',download:true},
+    {title:'FREE DISK PARTITIONER',text:'Manage partitions without paying!',download:true},
+
+    // 13 non‑download ads
+    {title:'WIN A GOLDEN LAMBO!!!',text:'Our totally real computer selected YOU! Probably!',download:false},
+    {title:'FREE VACATION',text:'Your calculator may qualify you for a free trip!',download:false},
+    {title:'BANK ALERT!',text:'Suspicious activity detected – secure now!',download:false},
+    {title:'CLAIM 7 MILLION DOLLARS',text:'Just click and you’re rich!',download:false},
+    {title:'URGENT LEGAL HELP',text:'Avoid fines – click for free legal aid!',download:false},
+    {title:'FREE LEGENDARY ITEM',text:'Get the legendary skin for zero cost!',download:false},
+    {title:'LIMITED TIME OFFER',text:'Grab this exclusive deal before it disappears!',download:false},
+    {title:'EXCLUSIVE MEMBERSHIP',text:'Join now, no payment required!',download:false},
+    {title:'SPECIAL BONUS',text:'Unlock a bonus by clicking here!',download:false},
+    {title:'FREE CONSULTATION',text:'Talk to a "expert" for free today!',download:false},
+    {title:'SUPER PROMO',text:'Click to claim your super promo!',download:false},
+    {title:'MYSTERY GIFT',text:'A mystery gift awaits – claim now!',download:false},
+    {title:'EARTH‑SHATTERING DEAL',text:'Deal so good you’ll think it’s a prank!',download:false}
 ];
 
-let adIndex = 0;
-function rotateAds() {
-    const adEls = [document.getElementById('ad1'), document.getElementById('ad2')];
-    adEls.forEach(el => el.innerHTML = ''); // clear
-
-    const ad = ads[adIndex];
-    const container = adEls[adIndex % adEls.length]; // simple round‑robin
-
-    const html = `
+let adIdx = 0;
+function renderAd(slotId){
+    const slot = document.getElementById(slotId);
+    const ad = ads[adIdx];
+    slot.innerHTML = `
         <h2>${ad.title}</h2>
         <p>${ad.text}</p>
         <button>${ad.download ? 'DOWNLOAD' : 'CLICK'}${ad.download ? '' : ''}</button>
-        <p>Ad ${adIndex+1} of ${ads.length}</p>
     `;
-    container.innerHTML = html;
-
-    const btn = container.querySelector('button');
-    if (ad.download) {
-        btn.onclick = () => {
-            const ext = ['exe','jar','app','dmg','deb','rpm','msi'][Math.floor(Math.random()*7)];
-            const name = ad.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.' + ext;
+    const btn = slot.querySelector('button');
+    if(ad.download){
+        btn.onclick = ()=> {
+            const ext = ['exe','jar','app','dmg','deb','rpm','msi']
+                [Math.floor(Math.random()*7)];
+            const name = ad.title.toLowerCase()
+                .replace(/[^a-z0-9]+/g,'-')
+                .replace(/^-|-$/g,'') + '.' + ext;
             const blob = new Blob([''],{type:'application/octet-stream'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url; a.download = name;
             a.click(); URL.revokeObjectURL(url);
         };
-    } else {
+    }else{
         btn.onclick = promptInfo;
     }
-
-    adIndex = (adIndex + 1) % ads.length;
 }
-setInterval(rotateAds,10000); // rotate every 10 s
+
+/* Rotate ads every 10 seconds – two slots show consecutive ads */
+function rotateAds(){
+    renderAd('adSlot1');
+    renderAd('adSlot2');
+    adIdx = (adIdx + 2) % ads.length;   // advance by two so each slot gets a different ad
+}
+rotateAds();
+setInterval(rotateAds,10000);
 </script>
 </body>
 </html>
