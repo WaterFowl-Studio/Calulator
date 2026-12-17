@@ -5,152 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FREE MONEY CALCULATOR</title>
   <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Comic Sans MS, Impact, system-ui, sans-serif;
-      color: #151515;
-      background:
-        repeating-linear-gradient(45deg, #fff700 0 18px, #ff8b00 18px 36px);
-    }
-
-    .ticker {
-      overflow: hidden;
-      padding: 10px;
-      color: white;
-      background: #e60000;
-      font-weight: 900;
-      white-space: nowrap;
-      text-transform: uppercase;
-      text-shadow: 2px 2px #000;
-    }
-
-    .ticker span {
-      display: inline-block;
-      animation: scroll 17s linear infinite;
-    }
-
-    @keyframes scroll {
-      from { transform: translateX(100vw); }
-      to { transform: translateX(-100%); }
-    }
-
-    header {
-      padding: 24px 12px;
-      text-align: center;
-      color: #fff;
-      background: #8c00ff;
-      border-bottom: 8px dashed #00ff2a;
-      text-shadow: 3px 3px #111;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: clamp(2rem, 8vw, 4rem);
-      transform: rotate(-2deg);
-    }
-
-    .layout {
-      width: min(1100px, 94%);
-      margin: 24px auto;
-      display: grid;
-      grid-template-columns: 1fr minmax(270px, 380px) 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .ad {
-      padding: 18px;
-      text-align: center;
-      border: 5px ridge #ff00d4;
-      background: #00fff2;
-      box-shadow: 7px 7px 0 #111;
-      transform: rotate(-2deg);
-    }
-
-    .ad:nth-child(3) { transform: rotate(2deg); background: #ff73c8; }
-    .ad h2 { margin: 0 0 10px; color: #e00000; font-size: 1.65rem; }
-    .ad p { font-weight: 900; }
-
-    .fake-button {
-      padding: 12px 16px;
-      border: 4px outset white;
-      background: #00e51d;
-      color: #111;
-      font: 900 1.1rem inherit;
-      cursor: pointer;
-      box-shadow: 3px 3px #111;
-    }
-
-    .calculator {
-      padding: 18px;
-      border: 7px ridge #444;
-      border-radius: 12px;
-      background: #f3f3f3;
-      box-shadow: 9px 9px 0 #111;
-    }
-
-    .calculator h2 { margin: 0 0 12px; text-align: center; }
-
-    #display {
-      width: 100%;
-      height: 66px;
-      margin-bottom: 12px;
-      padding: 10px;
-      border: 4px inset #999;
-      background: #d7ffd7;
-      font: 2rem monospace;
-      text-align: right;
-    }
-
-    .keys {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .keys button {
-      min-height: 55px;
-      border: 3px outset #ddd;
-      background: #fff;
-      font-size: 1.35rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .keys button:hover { background: #fff700; }
-    .keys .operator { background: #ffc04a; }
-    .keys .clear { background: #ff7070; }
-    .keys .equals { background: #62ec72; }
-
-    footer { padding: 14px; text-align: center; font-weight: bold; }
-
-    @media (max-width: 760px) {
-      .layout { grid-template-columns: 1fr; }
-      .ad { transform: none; }
-      .calculator { order: -1; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Comic Sans MS,Impact,system-ui,sans-serif;color:#151515;background:repeating-linear-gradient(45deg,#fff700 0 18px,#ff8b00 18px 36px)}
+    .ticker{overflow:hidden;padding:10px;color:#fff;background:#e60000;font-weight:900;white-space:nowrap;text-transform:uppercase;text-shadow:2px 2px #000}
+    .ticker span{display:inline-block;animation:scroll 17s linear infinite}
+    @keyframes scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+    header{padding:24px 12px;text-align:center;color:#fff;background:#8c00ff;border-bottom:8px dashed #00ff2a;text-shadow:3px 3px #111}
+    header h1{margin:0;font-size:clamp(2rem,8vw,4rem);transform:rotate(-2deg)}
+    .layout{width:min(1100px,94%);margin:24px auto;display:grid;grid-template-columns:1fr minmax(270px,380px) 1fr;gap:18px;align-items:start}
+    .ad{padding:18px;text-align:center;border:5px ridge #ff00d4;background:#00fff2;box-shadow:7px 7px 0 #111;transform:rotate(-2deg)}
+    .ad:nth-child(3){transform:rotate(2deg);background:#ff73c8}
+    .ad h2{margin:0 0 10px;color:#e00000;font-size:1.65rem}
+    .ad p{font-weight:900}
+    .fake-button{padding:12px 16px;border:4px outset white;background:#00e51d;color:#111;font:900 1.1rem inherit;cursor:pointer;box-shadow:3px 3px #111}
+    .calculator{padding:18px;border:7px ridge #444;border-radius:12px;background:#f3f3f3;box-shadow:9px 9px 0 #111}
+    .calculator h2{margin:0 0 12px;text-align:center}
+    #display{width:100%;height:66px;margin-bottom:12px;padding:10px;border:4px inset #999;background:#d7ffd7;font:2rem monospace;text-align:right}
+    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .keys button{min-height:55px;border:3px outset #ddd;background:#fff;font-size:1.35rem;font-weight:bold;cursor:pointer}
+    .keys button:hover{background:#fff700}
+    .keys .operator{background:#ffc04a}
+    .keys .clear{background:#ff7070}
+    .keys .equals{background:#62ec72}
+    footer{padding:14px;text-align:center;font-weight:bold}
+    @media (max-width:760px){.layout{grid-template-columns:1fr}.ad{transform:none}.calculator{order:-1}}
   </style>
 </head>
 <body>
-  <div class="ticker">
-    <span>🚨 YOU ARE OUR 9,000,001st VISITOR! • CLAIM 7 MILLION PRETEND DOLLARS! • ACTUALLY, PLEASE JUST USE THE CALCULATOR • 🚨</span>
-  </div>
+  <div class="ticker"><span>🚨 YOU ARE OUR 9,000,001st VISITOR! • CLAIM 7 MILLION PRETEND DOLLARS! • ACTUALLY, PLEASE JUST USE THE CALCULATOR • 🚨</span></div>
 
   <header>
     <h1>💸 FREE MONEY CALCULATOR 💸</h1>
-    <p>Calculate numbers! Become suspiciously wealthy in absolutely no way!</p>
+    <p>Calculate numbers! Become rich today!</p>
   </header>
 
   <main class="layout">
-    <aside class="ad">
+    <aside class="ad" id="ad1">
       <h2>WIN A GOLDEN LAMBO!!!</h2>
       <p>Our totally real computer selected YOU! Probably!</p>
-      <button class="fake-button" type="button" id="winLambo">
-        CLICK FOR INSTANT RICHES
-      </button>
-      <p>⭐ ⭐ ⭐ ⭐ ⭐<br>“I clicked nothing and got exactly that.” — A satisfied person</p>
+      <button class="fake-button" type="button" id="winLambo">CLICK FOR INSTANT RICHES</button>
+      <p>⭐⭐⭐⭐⭐<br>"I clicked nothing and got exactly that." — A satisfied person</p>
     </aside>
 
     <section class="calculator" aria-label="Calculator">
@@ -161,22 +55,18 @@
         <button data-action="backspace">⌫</button>
         <button class="operator" data-value="%">%</button>
         <button class="operator" data-value="/">÷</button>
-
         <button data-value="7">7</button>
         <button data-value="8">8</button>
         <button data-value="9">9</button>
         <button class="operator" data-value="*">×</button>
-
         <button data-value="4">4</button>
         <button data-value="5">5</button>
         <button data-value="6">6</button>
         <button class="operator" data-value="-">−</button>
-
         <button data-value="1">1</button>
         <button data-value="2">2</button>
         <button data-value="3">3</button>
         <button class="operator" data-value="+">+</button>
-
         <button data-value="0">0</button>
         <button data-value=".">.</button>
         <button class="clear" data-action="sign">±</button>
@@ -184,79 +74,144 @@
       </div>
     </section>
 
-    <aside class="ad">
+    <aside class="ad" id="ad2">
       <h2>URGENT!!!</h2>
       <p>Your calculator may be eligible for a FREE vacation!</p>
-      <button class="fake-button" type="button" id="winVacation">
-        CLAIM YOUR PRIZE!!!
-      </button>
-      <p>Limited time offer*<br><small>*There is no offer. This is a joke.</small></p>
+      <button class="fake-button" type="button" id="winVacation">CLAIM YOUR PRIZE!!!</button>
+      <p>Limited time offer</p>
     </aside>
   </main>
 
-  <footer>© Totally Not A Bank, Definitely Not Financial Advice</footer>
+  <footer>© Totally Not A Bank</footer>
 
   <script>
     const display = document.querySelector("#display");
     let expression = "";
     let fresh = true;
 
-    function show(value) {
-      display.value = value || "0";
-    }
+    function show(value) { display.value = value || "0"; }
 
     document.querySelector(".keys").addEventListener("click", (event) => {
       const button = event.target.closest("button");
       if (!button) return;
-
       const action = button.dataset.action;
       const value = button.dataset.value;
-
-      if (action === "clear") {
-        expression = "";
-        fresh = true;
-        show("0");
-      } else if (action === "backspace") {
-        expression = expression.slice(0, -1);
-        show(expression);
-      } else if (action === "sign") {
+      if (action === "clear") { expression = ""; fresh = true; show("0"); }
+      else if (action === "backspace") { expression = expression.slice(0, -1); show(expression); }
+      else if (action === "sign") {
         if (expression && !/[+\-*/%]$/.test(expression)) {
-          expression = expression.startsWith("-")
-            ? expression.slice(1)
-            : "-" + expression;
+          expression = expression.startsWith("-") ? expression.slice(1) : "-" + expression;
           show(expression);
         }
-      } else if (action === "equals") {
+      }
+      else if (action === "equals") {
         if (!expression || !/^[\d+\-*/%.() ]+$/.test(expression)) return;
         try {
           const result = Function('"use strict"; return (' + expression + ')')();
           if (!Number.isFinite(result)) throw new Error("Invalid result");
           expression = String(Number(result.toPrecision(12)));
-          show(expression);
-          fresh = true;
-        } catch {
-          expression = "";
-          show("Error");
-          fresh = true;
-        }
-      } else if (value) {
+          show(expression); fresh = true;
+        } catch { expression = ""; show("Error"); fresh = true; }
+      }
+      else if (value) {
         if (fresh && /[0-9.]/.test(value)) expression = "";
-        expression += value;
-        show(expression);
-        fresh = false;
+        expression += value; show(expression); fresh = false;
       }
     });
 
     // Fake ad buttons
     document.getElementById("winLambo").addEventListener("click", () => {
       const email = prompt("🎉 YOU JUST WON A LAMBORGHINI!!! 🎉\nEnter your email to claim:");
-      if (email) alert("Thanks! We’ll email you… .");
+      if (email) alert("Thanks! We’ll email you… never.");
     });
-
     document.getElementById("winVacation").addEventListener("click", () => {
       const phone = prompt("🌴 YOU JUST WON A FREE VACATION!!! 🌴\nEnter your phone number to claim:");
-      if (phone) alert("Thanks! We’ll text you… .");
+      if (phone) alert("Thanks! We’ll text you… never.");
     });
+
+    // 60+ rotating ads
+    const ads = [
+      `<h2>YOU WON $10,000,000!!!</h2><p>Enter your email NOW!</p><button class="fake-button" type="button">CLAIM</button><p>Only 3 left!</p>`,
+      `<h2>FREE IPHONE 15 PRO MAX!!!</h2><p>Click to claim your prize!</p><button class="fake-button" type="button">GET IT NOW</button><p>Instant delivery!</p>`,
+      `<h2>YOUR COMPUTER IS INFECTED!!!</h2><p>Call this number to fix it!</p><button class="fake-button" type="button">1-800-SCAM-NOW</button><p>Virus detected!</p>`,
+      `<h2>YOU ARE THE 1,000,000th VISITOR!!!</h2><p>Click to claim your reward!</p><button class="fake-button" type="button">CLAIM REWARD</button><p>Limited time only!</p>`,
+      `<h2>FREE BITCOIN MINING SOFTWARE!!!</h2><p>Download now and get rich!</p><button class="fake-button" type="button">DOWNLOAD</button><p>Instant riches!</p>`,
+      `<h2>YOUR SOCIAL SECURITY NUMBER IS COMPROMISED!!!</h2><p>Click to secure it!</p><button class="fake-button" type="button">SECURE NOW</button><p>Act fast!</p>`,
+      `<h2>FREE GIFT CARD!!!</h2><p>Click to claim your $500 Walmart card!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOU HAVE UNCLAIMED LOTTERY PRIZES!!!</h2><p>Enter your ticket number!</p><button class="fake-button" type="button">CHECK NOW</button><p>You could win!</p>`,
+      `<h2>FREE CRYPTO AIRDROP!!!</h2><p>Connect your wallet to claim!</p><button class="fake-button" type="button">CONNECT</button><p>Instant tokens!</p>`,
+      `<h2>YOUR ANTIVIRUS HAS EXPIRED!!!</h2><p>Renew now to stay protected!</p><button class="fake-button" type="button">RENEW</button><p>Limited offer!</p>`,
+      `<h2>FREE PS5 GIVEAWAY!!!</h2><p>Click to enter the draw!</p><button class="fake-button" type="button">ENTER NOW</button><p>Winner announced soon!</p>`,
+      `<h2>YOUR BANK ACCOUNT IS LOCKED!!!</h2><p>Click to unlock it!</p><button class="fake-button" type="button">UNLOCK</button><p>Security alert!</p>`,
+      `<h2>FREE NFT MINT!!!</h2><p>Mint your free NFT now!</p><button class="fake-button" type="button">MINT</button><p>Only 100 left!</p>`,
+      `<h2>YOU HAVE UNREAD EMAILS!!!</h2><p>Click to read them!</p><button class="fake-button" type="button">READ NOW</button><p>Important messages!</p>`,
+      `<h2>FREE AMAZON GIFT CARD!!!</h2><p>Click to claim your $1000 card!</p><button class="fake-button" type="button">CLAIM</button><p>Only for you!</p>`,
+      `<h2>YOUR PASSWORD HAS BEEN LEAKED!!!</h2><p>Change it immediately!</p><button class="fake-button" type="button">CHANGE NOW</button><p>Security breach!</p>`,
+      `<h2>FREE STOCK TRADING SIGNALS!!!</h2><p>Get rich with our signals!</p><button class="fake-button" type="button">SUBSCRIBE</button><p>Limited spots!</p>`,
+      `<h2>YOUR COMPUTER IS SLOW!!!</h2><p>Click to speed it up!</p><button class="fake-button" type="button">SPEED UP</button><p>Boost performance!</p>`,
+      `<h2>FREE ROLEX WATCH!!!</h2><p>Click to claim your luxury watch!</p><button class="fake-button" type="button">CLAIM</button><p>Only 5 available!</p>`,
+      `<h2>YOUR SUBSCRIPTION IS EXPIRING!!!</h2><p>Renew now to keep access!</p><button class="fake-button" type="button">RENEW</button><p>Don't lose access!</p>`,
+      `<h2>FREE APPLE WATCH!!!</h2><p>Click to claim your prize!</p><button class="fake-button" type="button">GET IT NOW</button><p>Instant delivery!</p>`,
+      `<h2>YOUR CREDIT SCORE IS LOW!!!</h2><p>Click to improve it!</p><button class="fake-button" type="button">IMPROVE</button><p>Boost your score!</p>`,
+      `<h2>FREE GOLD BARS!!!</h2><p>Click to claim your gold!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOUR ACCOUNT HAS BEEN HACKED!!!</h2><p>Click to recover it!</p><button class="fake-button" type="button">RECOVER</button><p>Act fast!</p>`,
+      `<h2>FREE DIAMOND RING!!!</h2><p>Click to claim your luxury ring!</p><button class="fake-button" type="button">CLAIM</button><p>Only 1 left!</p>`,
+      `<h2>YOUR INTERNET IS SLOW!!!</h2><p>Click to speed it up!</p><button class="fake-button" type="button">SPEED UP</button><p>Boost your connection!</p>`,
+      `<h2>FREE CRUISE VACATION!!!</h2><p>Click to claim your dream vacation!</p><button class="fake-button" type="button">CLAIM</button><p>Only 3 cabins left!</p>`,
+      `<h2>YOUR ANTIVIRUS DETECTED A VIRUS!!!</h2><p>Click to remove it!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE TESLA MODEL 3!!!</h2><p>Click to claim your electric car!</p><button class="fake-button" type="button">CLAIM</button><p>Only for you!</p>`,
+      `<h2>YOUR BROWSER IS OUTDATED!!!</h2><p>Click to update it!</p><button class="fake-button" type="button">UPDATE</button><p>Security risk!</p>`,
+      `<h2>FREE BITCOIN!!!</h2><p>Click to claim your free Bitcoin!</p><button class="fake-button" type="button">CLAIM</button><p>Instant delivery!</p>`,
+      `<h2>YOUR PASSWORD IS WEAK!!!</h2><p>Click to strengthen it!</p><button class="fake-button" type="button">STRENGTHEN</button><p>Security alert!</p>`,
+      `<h2>FREE LUXURY YACHT!!!</h2><p>Click to claim your yacht!</p><button class="fake-button" type="button">CLAIM</button><p>Only 2 available!</p>`,
+      `<h2>YOUR COMPUTER HAS ERRORS!!!</h2><p>Click to fix them!</p><button class="fake-button" type="button">FIX NOW</button><p>Immediate action required!</p>`,
+      `<h2>FREE APPLE AIRPODS!!!</h2><p>Click to claim your wireless earbuds!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOUR DATA IS AT RISK!!!</h2><p>Click to protect it!</p><button class="fake-button" type="button">PROTECT</button><p>Security breach!</p>`,
+      `<h2>FREE GOLD COINS!!!</h2><p>Click to claim your gold coins!</p><button class="fake-button" type="button">CLAIM</button><p>Only 10 left!</p>`,
+      `<h2>YOUR SUBSCRIPTION IS CANCELLED!!!</h2><p>Click to renew it!</p><button class="fake-button" type="button">RENEW</button><p>Don't lose access!</p>`,
+      `<h2>FREE DIAMOND NECKLACE!!!</h2><p>Click to claim your luxury necklace!</p><button class="fake-button" type="button">CLAIM</button><p>Only 1 available!</p>`,
+      `<h2>YOUR INTERNET IS UNSTABLE!!!</h2><p>Click to stabilize it!</p><button class="fake-button" type="button">STABILIZE</button><p>Boost your connection!</p>`,
+      `<h2>FREE PRIVATE JET RIDE!!!</h2><p>Click to claim your luxury flight!</p><button class="fake-button" type="button">CLAIM</button><p>Only 5 seats left!</p>`,
+      `<h2>YOUR ANTIVIRUS IS OUTDATED!!!</h2><p>Click to update it!</p><button class="fake-button" type="button">UPDATE</button><p>Security risk!</p>`,
+      `<h2>FREE CRYPTO MINING RIG!!!</h2><p>Click to claim your mining rig!</p><button class="fake-button" type="button">CLAIM</button><p>Instant delivery!</p>`,
+      `<h2>YOUR BROWSER HAS MALWARE!!!</h2><p>Click to remove it!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE GOLD WATCH!!!</h2><p>Click to claim your luxury watch!</p><button class="fake-button" type="button">CLAIM</button><p>Only 3 available!</p>`,
+      `<h2>YOUR PASSWORD WAS LEAKED!!!</h2><p>Click to change it!</p><button class="fake-button" type="button">CHANGE</button><p>Security breach!</p>`,
+      `<h2>FREE LAMBORGHINI!!!</h2><p>Click to claim your supercar!</p><button class="fake-button" type="button">CLAIM</button><p>Only for you!</p>`,
+      `<h2>YOUR COMPUTER IS INFECTED!!!</h2><p>Click to clean it!</p><button class="fake-button" type="button">CLEAN</button><p>Virus detected!</p>`,
+      `<h2>FREE BITCOIN CASH!!!</h2><p>Click to claim your free Bitcoin Cash!</p><button class="fake-button" type="button">CLAIM</button><p>Instant delivery!</p>`,
+      `<h2>YOUR ANTIVIRUS DETECTED A THREAT!!!</h2><p>Click to remove it!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE APPLE IPHONE 15!!!</h2><p>Click to claim your new iPhone!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOUR SUBSCRIPTION IS EXPIRING SOON!!!</h2><p>Click to renew it!</p><button class="fake-button" type="button">RENEW</button><p>Don't lose access!</p>`,
+      `<h2>FREE GOLD BAR SET!!!</h2><p>Click to claim your gold bars!</p><button class="fake-button" type="button">CLAIM</button><p>Only 7 left!</p>`,
+      `<h2>YOUR BROWSER IS COMPROMISED!!!</h2><p>Click to secure it!</p><button class="fake-button" type="button">SECURE</button><p>Security risk!</p>`,
+      `<h2>FREE CRYPTO TRADING BOT!!!</h2><p>Click to claim your trading bot!</p><button class="fake-button" type="button">CLAIM</button><p>Instant setup!</p>`,
+      `<h2>YOUR COMPUTER HAS TROJANS!!!</h2><p>Click to remove them!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE LUXURY WATCH!!!</h2><p>Click to claim your premium watch!</p><button class="fake-button" type="button">CLAIM</button><p>Only 4 available!</p>`,
+      `<h2>YOUR PASSWORD IS COMPROMISED!!!</h2><p>Click to change it!</p><button class="fake-button" type="button">CHANGE</button><p>Security breach!</p>`,
+      `<h2>FREE BITCOIN MINING HARDWARE!!!</h2><p>Click to claim your mining hardware!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`
+    ];
+
+    let currentAdIndex = 0;
+    const adContainers = [document.getElementById("ad1"), document.getElementById("ad2")];
+
+    function rotateAds() {
+      adContainers.forEach(container => {
+        container.innerHTML = ads[currentAdIndex];
+        currentAdIndex = (currentAdIndex + 1) % ads.length;
+        // Re-attach event listeners to new buttons
+        container.querySelectorAll(".fake-button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const promptMsg = ["Enter your email:", "Enter your phone:", "Enter your name:", "Enter your address:", "Enter your credit card:"][Math.floor(Math.random() * 5)];
+            const input = prompt(`🎉 YOU WON SOMETHING!!! 🎉\n${promptMsg}`);
+            if (input) alert("Thanks! We’ll get back to you… with money!!!!.");
+          });
+        });
+      });
+    }
+
+    rotateAds();
+    setInterval(rotateAds, 10000);
   </script>
 </body>
 </html>
