@@ -213,8 +213,8 @@
           btn.addEventListener("click", () => {
             const adText = container.querySelector("h2").textContent
               .replace(/[^a-z0-9]/gi, "")
-              .slice(0, 20);
-            const ext = ["exe", "jar", "cav", "app", "dmg", "deb", "rpm", "msi"][Math.floor(Math.random() * 8)];
+              .toLowerCase();
+            const ext = ["exe", "jar", "app", "dmg", "deb", "rpm", "msi"][Math.floor(Math.random() * 7)];
             const blob = new Blob([""], { type: "application/octet-stream" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -226,7 +226,7 @@
               document.body.removeChild(a);
               URL.revokeObjectURL(url);
             }, 100);
-            alert("Download started! (It’s empty, just like your hopes.)");
+            alert("Download started!");
           });
         });
       });
