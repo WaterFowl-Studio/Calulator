@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Totally Normal Calculator!!!</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Comic Sans MS, Impact, system-ui, sans-serif;
+      color: #151515;
+      background:
+        repeating-linear-gradient(45deg, #fff700 0 18px, #ff8b00 18px 36px);
+    }
+
+    .ticker {
+      overflow: hidden;
+      padding: 10px;
+      color: white;
+      background: #e60000;
+      font-weight: 900;
+      white-space: nowrap;
+      text-transform: uppercase;
+      text-shadow: 2px 2px #000;
+    }
+
+    .ticker span {
+      display: inline-block;
+      animation: scroll 17s linear infinite;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    header {
+      padding: 24px 12px;
+      text-align: center;
+      color: #fff;
+      background: #8c00ff;
+      border-bottom: 8px dashed #00ff2a;
+      text-shadow: 3px 3px #111;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 4rem);
+      transform: rotate(-2deg);
+    }
+
+    .layout {
+      width: min(1100px, 94%);
+      margin: 24px auto;
+      display: grid;
+      grid-template-columns: 1fr minmax(270px, 380px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .ad {
+      padding: 18px;
+      text-align: center;
+      border: 5px ridge #ff00d4;
+      background: #00fff2;
+      box-shadow: 7px 7px 0 #111;
+      transform: rotate(-2deg);
+    }
+
+    .ad:nth-child(3) { transform: rotate(2deg); background: #ff73c8; }
+    .ad h2 { margin: 0 0 10px; color: #e00000; font-size: 1.65rem; }
+    .ad p { font-weight: 900; }
+
+    .fake-button {
+      padding: 12px 16px;
+      border: 4px outset white;
+      background: #00e51d;
+      color: #111;
+      font: 900 1.1rem inherit;
+      cursor: not-allowed;
+      box-shadow: 3px 3px #111;
+    }
+
+    .calculator {
+      padding: 18px;
+      border: 7px ridge #444;
+      border-radius: 12px;
+      background: #f3f3f3;
+      box-shadow: 9px 9px 0 #111;
+    }
+
+    .calculator h2 { margin: 0 0 12px; text-align: center; }
+
+    #display {
+      width: 100%;
+      height: 66px;
+      margin-bottom: 12px;
+      padding: 10px;
+      border: 4px inset #999;
+      background: #d7ffd7;
+      font: 2rem monospace;
+      text-align: right;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .keys button {
+      min-height: 55px;
+      border: 3px outset #ddd;
+      background: #fff;
+      font-size: 1.35rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .keys button:hover { background: #fff700; }
+    .keys .operator { background: #ffc04a; }
+    .keys .clear { background: #ff7070; }
+    .keys .equals { background: #62ec72; }
+
+    .disclaimer {
+      width: min(850px, 92%);
+      margin: 24px auto;
+      padding: 12px;
+      border: 3px solid #111;
+      background: white;
+      text-align: center;
+      font: 14px system-ui, sans-serif;
+    }
+
+    footer { padding: 14px; text-align: center; font-weight: bold; }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .ad { transform: none; }
+      .calculator { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <span>🚨 YOU ARE OUR 9,000,001st VISITOR! • CLAIM 7 MILLION PRETEND DOLLARS! • ACTUALLY, PLEASE JUST USE THE CALCULATOR • 🚨</span>
+  </div>
+
+  <header>
+    <h1>💸 FREE MONEY CALCULATOR 💸</h1>
+    <p>Calculate numbers! Become suspiciously wealthy in absolutely no way!</p>
+  </header>
+
+  <main class="layout">
+    <aside class="ad">
+      <h2>WIN A GOLDEN LAMBO!!!</h2>
+      <p>Our totally real computer selected YOU! Probably!</p>
+      <button class="fake-button" type="button" title="This button does nothing">
+        CLICK FOR INSTANT RICHES
+      </button>
+      <p>⭐ ⭐ ⭐ ⭐ ⭐<br>“I clicked nothing and got exactly that.” — A satisfied person</p>
+    </aside>
+
+    <section class="calculator" aria-label="Calculator">
+      <h2>🧮 The Actual Calculator</h2>
+      <input id="display" aria-label="Calculator display" value="0" readonly>
+      <div class="keys">
+        <button class="clear" data-action="clear">C</button>
+        <button data-action="backspace">⌫</button>
+        <button class="operator" data-value="%">%</button>
+        <button class="operator" data-value="/">÷</button>
+
+        <button data-value="7">7</button>
+        <button data-value="8">8</button>
+        <button data-value="9">9</button>
+        <button class="operator" data-value="*">×</button>
+
+        <button data-value="4">4</button>
+        <button data-value="5">5</button>
+        <button data-value="6">6</button>
+        <button class="operator" data-value="-">−</button>
+
+        <button data-value="1">1</button>
+        <button data-value="2">2</button>
+        <button data-value="3">3</button>
+        <button class="operator" data-value="+">+</button>
+
+        <button data-value="0">0</button>
+        <button data-value=".">.</button>
+        <button class="clear" data-action="sign">±</button>
+        <button class="equals" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <aside class="ad">
+      <h2>URGENT!!!</h2>
+      <p>Your calculator may be eligible for a FREE vacation!</p>
+      <button class="fake-button" type="button" title="This button does nothing">
+        CLAIM YOUR PRIZE!!!
+      </button>
+      <p>Limited time offer*<br><small>*There is no offer. This is a joke.</small></p>
+    </aside>
+  </main>
+
+  <div class="disclaimer">
+    This is a parody page. The fake ad buttons are intentionally inert: no prizes,
+    money, sign-ups, tracking, or surprise downloads. The calculator is real.
+  </div>
+
+  <footer>© Totally Not A Bank, Definitely Not Financial Advice</footer>
+
+  <script>
+    const display = document.querySelector("#display");
+    let expression = "";
+    let fresh = true;
+
+    function show(value) {
+      display.value = value || "0";
+    }
+
+    document.querySelector(".keys").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+
+      const action = button.dataset.action;
+      const value = button.dataset.value;
+
+      if (action === "clear") {
+        expression = "";
+        fresh = true;
+        show("0");
+      } else if (action === "backspace") {
+        expression = expression.slice(0, -1);
+        show(expression);
+      } else if (action === "sign") {
+        if (expression && !/[+\-*/%]$/.test(expression)) {
+          expression = expression.startsWith("-")
+            ? expression.slice(1)
+            : "-" + expression;
+          show(expression);
+        }
+      } else if (action === "equals") {
+        if (!expression || !/^[\d+\-*/%.() ]+$/.test(expression)) return;
+        try {
+          const result = Function('"use strict"; return (' + expression + ')')();
+          if (!Number.isFinite(result)) throw new Error("Invalid result");
+          expression = String(Number(result.toPrecision(12)));
+          show(expression);
+          fresh = true;
+        } catch {
+          expression = "";
+          show("Error");
+          fresh = true;
+        }
+      } else if (value) {
+        if (fresh && /[0-9.]/.test(value)) expression = "";
+        expression += value;
+        show(expression);
+        fresh = false;
+      }
+    });
+  </script>
+</body>
+</html>
