@@ -160,37 +160,36 @@
 <script>
 /* ---------------- Calculator ---------------- */
 const display = document.getElementById('display');
-let curr = '0';
-function upd(){display.value = curr;}
+let cur = '0';
+function upd(){display.value = cur;}
 
 document.querySelectorAll('.keys button').forEach(b=>{
     b.addEventListener('click',()=>{
         const act = b.dataset.action;
         const val = b.dataset.value;
-        if(act==='clear'){curr='0';}
-        else if(act==='backspace'){curr=curr.slice(0,-1)||'0';}
+        if(act==='clear'){cur='0';}
+        else if(act==='backspace'){cur=cur.slice(0,-1)||'0';}
         else if(act==='sign'){
-            if(curr!=='0') curr = (curr[0]==='-')?curr.slice(1):'-'+curr;
+            if(cur!=='0') cur = (cur[0]==='-')?cur.slice(1):'-'+cur;
         }
         else if(act==='equals'){
             try{
-                const expr = curr.replace(/÷/g,'/').replace(/×/g,'*');
-                curr = eval(expr).toString();
+                const expr = cur.replace(/÷/g,'/').replace(/×/g,'*');
+                cur = eval(expr).toString();
             }catch{
-                curr='ERROR';
-                setTimeout(()=>{curr='0';upd();},1000);
+                cur='ERROR';
+                setTimeout(()=>{cur='0';upd();},1000);
                 upd();return;
             }
         }
         else if(val){
-            if(curr==='0' && val!=='.') curr = val;
-            else curr += val;
+            cur = (cur==='0' && val!=='.') ? val : cur+val;
         }
         upd();
     });
 });
 
-/* ---------------- Fake‑Ad Behaviour ---------------- */
+/* ---------------- Info Prompt ---------------- */
 function promptInfo(){
     alert('Thanks for your interest! Please provide some info:');
     const email = prompt('Enter your email address:');
@@ -200,32 +199,32 @@ function promptInfo(){
 
 /* ---------------- Ads ---------------- */
 const ads = [
-    // 13 download ads
-    {title:'WIN A GOLDEN LAMBO!!!',text:'Our totally real computer selected YOU! Probably!',download:true},
-    {title:'FREE CRYPTO MINER',text:'Earn passive income with our empty miner!',download:true},
-    {title:'FREE ANTIVIRUS',text:'Protect your PC with our 100% free AV!',download:true},
-    {title:'FREE VPN',text:'Browse anonymously with our free VPN!',download:true},
-    {title:'FREE SYSTEM OPTIMIZER',text:'Boost performance by 300% today!',download:true},
-    {title:'FREE GAME',text:'Download the latest game for free!',download:true},
-    {title:'FREE MUSIC APP',text:'Unlimited music, no ads, free download!',download:true},
-    {title:'FREE MOVIE STREAMER',text:'Stream movies without limits – download now!',download:true},
-    {title:'FREE FILE RECOVERY',text:'Recover lost files instantly – free tool!',download:true},
-    {title:'FREE DISK CLEANER',text:'Clean your hard drive with one click!',download:true},
-    {title:'FREE DRIVER UPDATER',text:'Keep drivers up‑to‑date automatically!',download:true},
-    {title:'FREE PASSWORD MANAGER',text:'Securely store passwords for free!',download:true},
-    {title:'FREE DISK PARTITIONER',text:'Manage partitions without paying!',download:true},
+    // ---- 13 download ads (short titles) ----
+    {title:'CRYPTOMINER',text:'Earn passive income with our miner!',download:true},
+    {title:'FREE AV',text:'Protect your PC instantly!',download:true},
+    {title:'VPN',text:'Browse anonymously – zero cost!',download:true},
+    {title:'OPTIMIZER',text:'Boost performance by 300%!',download:true},
+    {title:'FREE GAME',text:'Play the latest hit for free!',download:true},
+    {title:'MUSIC APP',text:'Unlimited music, no ads!',download:true},
+    {title:'MOVIE STREAMER',text:'Stream movies endlessly – free!',download:true},
+    {title:'FILE RECOVERY',text:'Recover lost files instantly!',download:true},
+    {title:'DISK CLEANER',text:'Clean your hard drive with one click!',download:true},
+    {title:'DRIVER UPDATE',text:'Keep drivers up‑to‑date automatically!',download:true},
+    {title:'PASS-MANAGER',text:'Secure passwords for free!',download:true},
+    {title:'PARTITIONER',text:'Manage partitions without paying!',download:true},
+    {title:'DEBRIS REMOVER',text:'Delete junk files instantly!',download:true},
 
-    // 13 non‑download ads
-    {title:'WIN A GOLDEN LAMBO!!!',text:'Our totally real computer selected YOU! Probably!',download:false},
+    // ---- 13 non‑download ads ----
+    {title:'WIN A LAMBO!!!',text:'Our totally real computer selected YOU! Probably!',download:false},
     {title:'FREE VACATION',text:'Your calculator may qualify you for a free trip!',download:false},
     {title:'BANK ALERT!',text:'Suspicious activity detected – secure now!',download:false},
-    {title:'CLAIM 7 MILLION DOLLARS',text:'Just click and you’re rich!',download:false},
+    {title:'CLAIM 7M',text:'Just click and you’re rich!',download:false},
     {title:'URGENT LEGAL HELP',text:'Avoid fines – click for free legal aid!',download:false},
     {title:'FREE LEGENDARY ITEM',text:'Get the legendary skin for zero cost!',download:false},
     {title:'LIMITED TIME OFFER',text:'Grab this exclusive deal before it disappears!',download:false},
     {title:'EXCLUSIVE MEMBERSHIP',text:'Join now, no payment required!',download:false},
     {title:'SPECIAL BONUS',text:'Unlock a bonus by clicking here!',download:false},
-    {title:'FREE CONSULTATION',text:'Talk to a "expert" for free today!',download:false},
+    {title:'FREE CONSULT',text:'Talk to a “expert” for free today!',download:false},
     {title:'SUPER PROMO',text:'Click to claim your super promo!',download:false},
     {title:'MYSTERY GIFT',text:'A mystery gift awaits – claim now!',download:false},
     {title:'EARTH‑SHATTERING DEAL',text:'Deal so good you’ll think it’s a prank!',download:false}
@@ -238,16 +237,15 @@ function renderAd(slotId){
     slot.innerHTML = `
         <h2>${ad.title}</h2>
         <p>${ad.text}</p>
-        <button>${ad.download ? 'DOWNLOAD' : 'CLICK'}${ad.download ? '' : ''}</button>
+        <button>${ad.download ? 'DOWNLOAD' : 'CLICK'}</button>
     `;
     const btn = slot.querySelector('button');
     if(ad.download){
-        btn.onclick = ()=> {
+        btn.onclick = ()=>{
             const ext = ['exe','jar','app','dmg','deb','rpm','msi']
                 [Math.floor(Math.random()*7)];
-            const name = ad.title.toLowerCase()
-                .replace(/[^a-z0-9]+/g,'-')
-                .replace(/^-|-$/g,'') + '.' + ext;
+            const name = ad.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+                .replace(/^-|-$/g,'') + '.' + ext;   // clean filename (e.g., cryptominer.exe)
             const blob = new Blob([''],{type:'application/octet-stream'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -263,7 +261,7 @@ function renderAd(slotId){
 function rotateAds(){
     renderAd('adSlot1');
     renderAd('adSlot2');
-    adIdx = (adIdx + 2) % ads.length;   // advance by two so each slot gets a different ad
+    adIdx = (adIdx + 2) % ads.length;   // move two positions so each slot gets a different ad
 }
 rotateAds();
 setInterval(rotateAds,10000);
