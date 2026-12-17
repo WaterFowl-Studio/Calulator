@@ -1,698 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ultimate Calculator Pro™</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FREE MONEY CALCULATOR</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Comic+Sans+MS&family=Impact&display=swap');
-
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            background: linear-gradient(45deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #7700ff);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: #ff0000;
-            text-shadow: 2px 2px 0px #000;
-            overflow-x: hidden;
+        /* Global */
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family:'Comic Sans MS',Impact,sans-serif;
+            background:repeating-linear-gradient(45deg,#fff700 0 18px,#ff8b00 18px 36px);
+            color:#151515;
         }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* Ticker */
+        .ticker{
+            overflow:hidden;
+            padding:10px;
+            background:#e60000;
+            color:#fff;
+            font-weight:900;
+            white-space:nowrap;
+            text-transform:uppercase;
+            text-shadow:2px 2px #000;
         }
-
-        .ticker {
-            background: #ff0000;
-            color: #ffff00;
-            padding: 10px;
-            font-family: 'Impact', sans-serif;
-            font-size: 24px;
-            text-align: center;
-            overflow: hidden;
-            white-space: nowrap;
-            border-bottom: 3px dashed #00ff00;
-            box-shadow: 0 0 10px #ffff00;
+        .ticker span{
+            display:inline-block;
+            animation:scroll 17s linear infinite;
         }
-
-        .ticker span {
-            display: inline-block;
-            padding-left: 100%;
-            animation: ticker 20s linear infinite;
+        @keyframes scroll{
+            from{transform:translateX(100vw)}
+            to{transform:translateX(-100%)}
         }
-
-        @keyframes ticker {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
+        /* Header */
+        header{
+            padding:24px 12px;
+            text-align:center;
+            background:#8c00ff;
+            color:#fff;
+            border-bottom:8px dashed #00ff2a;
+            text-shadow:3px 3px #111;
         }
-
-        .container {
-            max-width: 800px;
-            margin: 20px auto;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 20px;
-            border-radius: 15px;
-            border: 5px solid #ff0000;
-            box-shadow: 0 0 20px #ff0000;
+        header h1{
+            margin:0;
+            font-size:clamp(2rem,8vw,4rem);
+            transform:rotate(-2deg);
         }
-
-        h1 {
-            font-family: 'Impact', sans-serif;
-            text-align: center;
-            color: #ff0000;
-            text-shadow: 3px 3px 0px #000;
-            margin-bottom: 30px;
+        /* Layout */
+        .layout{
+            width:min(1100px,94%);
+            margin:24px auto;
+            display:grid;
+            grid-template-columns:1fr minmax(270px,380px) 1fr;
+            gap:18px;
+            align-items:start;
         }
-
-        .calculator {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 30px;
+        @media(max-width:760px){
+            .layout{grid-template-columns:1fr}
+            .ad{transform:none}
+            .calculator{order:-1}
         }
-
-        .btn {
-            padding: 20px;
-            font-size: 24px;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            background: #ff0000;
-            color: #ffff00;
-            border: 3px solid #00ff00;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 0 10px #ffff00;
+        /* Ads */
+        .ad{
+            padding:18px;
+            text-align:center;
+            border:5px ridge #ff00d4;
+            background:#00fff2;
+            box-shadow:7px 7px 0 #111;
+            transform:rotate(-2deg);
         }
-
-        .btn:hover {
-            background: #ff7700;
-            transform: scale(1.05);
+        .ad:nth-child(3){transform:rotate(2deg);background:#ff73c8}
+        .ad h2{margin:0 0 10px;color:#e00000;font-size:1.65rem}
+        .ad p{font-weight:900}
+        .ad button{
+            padding:12px 16px;
+            border:4px outset white;
+            background:#00e51d;
+            color:#111;
+            font:900 1.1rem inherit;
+            cursor:pointer;
+            box-shadow:3px 3px #111;
         }
-
-        .btn:active {
-            transform: scale(0.95);
+        .ad button:hover{background:#00c41a}
+        /* Calculator */
+        .calculator{
+            padding:18px;
+            border:7px ridge #444;
+            border-radius:12px;
+            background:#f3f3f3;
+            box-shadow:9px 9px 0 #111;
         }
-
-        .display {
-            grid-column: 1 / -1;
-            padding: 20px;
-            font-size: 36px;
-            background: #000;
-            color: #00ff00;
-            text-align: right;
-            border: 3px solid #ff0000;
-            border-radius: 10px;
-            box-shadow: inset 0 0 10px #ff0000;
+        .calculator h2{
+            margin:0 0 12px;
+            text-align:center;
         }
-
-        .ads-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-top: 30px;
+        #display{
+            width:100%;
+            height:66px;
+            margin-bottom:12px;
+            padding:10px;
+            border:4px inset #999;
+            background:#d7ffd7;
+            font:2rem monospace;
+            text-align:right;
         }
-
-        .ad-box {
-            background: #000;
-            border: 5px solid #ff0000;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            transform: rotate(-2deg);
-            box-shadow: 0 0 20px #ff0000;
-            transition: transform 0.5s;
+        .keys{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:8px;
         }
-
-        .ad-box:hover {
-            transform: rotate(0deg) scale(1.02);
+        .keys button{
+            min-height:55px;
+            border:3px outset #ddd;
+            background:#fff;
+            font-size:1.35rem;
+            font-weight:bold;
+            cursor:pointer;
         }
-
-        .ad-title {
-            font-family: 'Impact', sans-serif;
-            color: #ff0000;
-            font-size: 28px;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 0px #000;
-        }
-
-        .ad-text {
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            color: #ffff00;
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        .ad-btn {
-            background: #ff0000;
-            color: #ffff00;
-            border: 3px solid #00ff00;
-            padding: 15px 30px;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            font-size: 18px;
-            cursor: pointer;
-            border-radius: 10px;
-            box-shadow: 0 0 10px #ffff00;
-            transition: all 0.2s;
-        }
-
-        .ad-btn:hover {
-            background: #ff7700;
-            transform: scale(1.05);
-        }
-
-        .ad-btn:active {
-            transform: scale(0.95);
-        }
-
-        .fake-counter {
-            font-size: 14px;
-            color: #00ff00;
-            margin-top: 10px;
+        .keys button:hover{background:#fff700}
+        .keys .operator{background:#ffc04a}
+        .keys .clear{background:#ff7070}
+        .keys .equals{background:#62ec72}
+        /* Footer */
+        footer{
+            padding:14px;
+            text-align:center;
+            font-weight:bold;
         }
     </style>
 </head>
 <body>
-    <div class="ticker">
-        <span>WARNING: YOUR COMPUTER HAS 3 VIRUSES! CLICK HERE TO SCAN NOW! • BANK ALERT! YOUR BANK ACCOUNT HAS SUSPICIOUS ACTIVITY! • DOWNLOAD OUR FREE CRYPTO MINER TODAY! • LIMITED TIME OFFER! ACT NOW! • YOUR SYSTEM IS INFECTED! CALL NOW FOR IMMEDIATE SUPPORT! • FREE GIFT CARD JUST FOR YOU! CLICK TO CLAIM! • WARNING: THIS SOFTWARE MAY CONTAIN MALWARE! • ACTIVATE YOUR FREE ANTIVIRUS NOW! • YOUR PRIVACY IS AT RISK! DOWNLOAD OUR VPN! •</span>
-    </div>
 
-    <div class="container">
-        <h1>ULTIMATE CALCULATOR PRO™</h1>
+<div class="ticker"><span>🚨 YOU ARE OUR 9,000,001st VISITOR! • CLAIM 7 MILLION PRETEND DOLLARS! • ACTUALLY, PLEASE JUST USE THE CALCULATOR • 🚨</span></div>
 
-        <div class="calculator">
-            <div class="display" id="display">0</div>
-            <button class="btn" onclick="clearDisplay()">C</button>
-            <button class="btn" onclick="appendToDisplay('(')">(</button>
-            <button class="btn" onclick="appendToDisplay(')')">)</button>
-            <button class="btn" onclick="appendToDisplay('/')">/</button>
+<header>
+    <h1>💸 FREE MONEY CALCULATOR 💸</h1>
+    <p>Calculate numbers! Become rich today!</p>
+</header>
 
-            <button class="btn" onclick="appendToDisplay('7')">7</button>
-            <button class="btn" onclick="appendToDisplay('8')">8</button>
-            <button class="btn" onclick="appendToDisplay('9')">9</button>
-            <button class="btn" onclick="appendToDisplay('*')">×</button>
+<main class="layout">
+    <!-- Ad 1 -->
+    <aside class="ad" id="ad1">
+        <h2>WIN A GOLDEN LAMBO!!!</h2>
+        <p>Our totally real computer selected YOU! Probably!</p>
+        <button id="winLambo">CLICK FOR INSTANT RICHES</button>
+        <p>⭐⭐⭐⭐⭐<br>"I clicked nothing and got exactly that." — A satisfied person</p>
+    </aside>
 
-            <button class="btn" onclick="appendToDisplay('4')">4</button>
-            <button class="btn" onclick="appendToDisplay('5')">5</button>
-            <button class="btn" onclick="appendToDisplay('6')">6</button>
-            <button class="btn" onclick="appendToDisplay('-')">-</button>
+    <!-- Calculator -->
+    <section class="calculator" aria-label="Calculator">
+        <h2>🧮 The Actual Calculator</h2>
+        <input id="display" aria-label="Calculator display" value="0" readonly>
+        <div class="keys">
+            <button class="clear" data-action="clear">C</button>
+            <button data-action="backspace">⌫</button>
+            <button class="operator" data-value="%">%</button>
+            <button class="operator" data-value="/">÷</button>
 
-            <button class="btn" onclick="appendToDisplay('1')">1</button>
-            <button class="btn" onclick="appendToDisplay('2')">2</button>
-            <button class="btn" onclick="appendToDisplay('3')">3</button>
-            <button class="btn" onclick="appendToDisplay('+')">+</button>
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button class="operator" data-value="*">×</button>
 
-            <button class="btn" onclick="appendToDisplay('0')">0</button>
-            <button class="btn" onclick="appendToDisplay('.')">.</button>
-            <button class="btn" onclick="calculate()">=</button>
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button class="operator" data-value="-">−</button>
+
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+            <button data-value="3">3</button>
+            <button class="operator" data-value="+">+</button>
+
+            <button data-value="0">0</button>
+            <button data-value=".">.</button>
+            <button class="clear" data-action="sign">±</button>
+            <button class="equals" data-action="equals">=</button>
         </div>
+    </section>
 
-        <div class="ads-container" id="adsContainer">
-            <!-- Ads will be inserted here by JavaScript -->
-        </div>
-    </div>
+    <!-- Ad 2 -->
+    <aside class="ad" id="ad2">
+        <h2>URGENT!!!</h2>
+        <p>Your calculator may be eligible for a FREE vacation!</p>
+        <button id="winVacation">CLAIM YOUR PRIZE!!!</button>
+        <p>Limited time offer</p>
+    </aside>
+</main>
 
-    <script>
-        // Calculator functionality
-        let currentDisplay = '0';
-        const display = document.getElementById('display');
+<footer>© Totally Not A Bank</footer>
 
-        function updateDisplay() {
-            display.textContent = currentDisplay;
-        }
+<script>
+/* ---------------- Calculator Logic ---------------- */
+const display = document.getElementById('display');
+let current = '0';
 
-        function appendToDisplay(value) {
-            if (currentDisplay === '0' && value !== '.') {
-                currentDisplay = value;
-            } else {
-                currentDisplay += value;
-            }
-            updateDisplay();
-        }
+function update() { display.value = current; }
 
-        function clearDisplay() {
-            currentDisplay = '0';
-            updateDisplay();
-        }
+document.querySelectorAll('.keys button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        const value  = btn.dataset.value;
 
-        function calculate() {
+        if (action === 'clear') {
+            current = '0';
+        } else if (action === 'backspace') {
+            current = current.slice(0, -1) || '0';
+        } else if (action === 'sign') {
+            if (current !== '0') current = (current.charAt(0) === '-') ? current.slice(1) : '-' + current;
+        } else if (action === 'equals') {
             try {
-                // Replace × with * for evaluation
-                const expression = currentDisplay.replace(/×/g, '*');
-                currentDisplay = eval(expression).toString();
-                updateDisplay();
-            } catch (error) {
-                currentDisplay = 'ERROR';
-                updateDisplay();
-                setTimeout(clearDisplay, 1000);
+                // replace ÷ and × with proper symbols for eval
+                const expr = current.replace(/÷/g, '/').replace(/×/g, '*');
+                current = eval(expr).toString();
+            } catch {
+                current = 'ERROR';
+                setTimeout(() => { current = '0'; update(); }, 1000);
+                update();
+                return;
             }
+        } else if (value) {
+            if (current === '0' && value !== '.') current = value;
+            else current += value;
         }
+        update();
+    });
+});
 
-        // Ad data
-        const ads = [
-            {
-                title: "BANK ALERT!",
-                text: "Your bank account has suspicious activity! Click to secure your funds immediately!",
-                buttonText: "SECURE ACCOUNT",
-                isDownload: false
-            },
-            {
-                title: "WARNING!",
-                text: "This offer is 100% legitimate and not a scam at all!",
-                buttonText: "CLAIM NOW",
-                isDownload: false
-            },
-            {
-                title: "FREE GIFT CARD!",
-                text: "Get a $1000 Amazon gift card absolutely free! Limited time only!",
-                buttonText: "CLAIM YOUR GIFT",
-                isDownload: false
-            },
-            {
-                title: "CRITICAL SECURITY ALERT!",
-                text: "Your Windows license has expired! Click to renew now!",
-                buttonText: "RENEW LICENSE",
-                isDownload: true
-            },
-            {
-                title: "ANTIVIRUS SCAN REQUIRED!",
-                text: "Your computer has 5 critical viruses! Scan now to remove them!",
-                buttonText: "START SCAN",
-                isDownload: true
-            },
-            {
-                title: "CRYPTO MINING SOFTWARE!",
-                text: "Earn passive income with our free crypto miner! No fees!",
-                buttonText: "DOWNLOAD MINER",
-                isDownload: true
-            },
-            {
-                title: "FREE VPN!",
-                text: "Browse anonymously with our 100% free VPN service!",
-                buttonText: "GET VPN NOW",
-                isDownload: true
-            },
-            {
-                title: "SYSTEM OPTIMIZER!",
-                text: "Boost your PC performance by 300% with our optimizer!",
-                buttonText: "OPTIMIZE NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE SOFTWARE!",
-                text: "Download the best software for free! No trials, no subscriptions!",
-                buttonText: "DOWNLOAD NOW",
-                isDownload: true
-            },
-            {
-                title: "SECURITY BREACH DETECTED!",
-                text: "Your personal data is at risk! Click to protect your identity!",
-                buttonText: "PROTECT MY DATA",
-                isDownload: false
-            },
-            {
-                title: "BANKSCAN PROTECTION!",
-                text: "This ad should be BankScan.exe",
-                buttonText: "DOWNLOAD BANKSCAN",
-                isDownload: true
-            },
-            {
-                title: "FREE ANTIVIRUS!",
-                text: "Protect your computer with our award-winning antivirus!",
-                buttonText: "INSTALL ANTIVIRUS",
-                isDownload: true
-            },
-            {
-                title: "SPECIAL OFFER!",
-                text: "Get 50% off all our premium software! Limited time!",
-                buttonText: "CLAIM DISCOUNT",
-                isDownload: false
-            },
-            {
-                title: "FREE GAME!",
-                text: "Download our new game for free! No in-app purchases!",
-                buttonText: "PLAY NOW",
-                isDownload: true
-            },
-            {
-                title: "SECURITY UPDATE!",
-                text: "Your software is out of date! Update now to stay protected!",
-                buttonText: "UPDATE NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE MUSIC!",
-                text: "Download unlimited free music with our app!",
-                buttonText: "DOWNLOAD APP",
-                isDownload: true
-            },
-            {
-                title: "FREE MOVIES!",
-                text: "Stream unlimited free movies and TV shows!",
-                buttonText: "WATCH NOW",
-                isDownload: false
-            },
-            {
-                title: "FREE BOOKS!",
-                text: "Download thousands of free ebooks!",
-                buttonText: "GET BOOKS",
-                isDownload: true
-            },
-            {
-                title: "FREE SOFTWARE SUITE!",
-                text: "Get our complete software suite for free! No strings attached!",
-                buttonText: "DOWNLOAD SUITE",
-                isDownload: true
-            },
-            {
-                title: "FREE ANTI-MALWARE!",
-                text: "Protect your computer from all threats with our free tool!",
-                buttonText: "INSTALL NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE SYSTEM CLEANER!",
-                text: "Free up disk space and speed up your computer!",
-                buttonText: "CLEAN NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE DRIVER UPDATER!",
-                text: "Keep your drivers up to date automatically!",
-                buttonText: "UPDATE DRIVERS",
-                isDownload: true
-            },
-            {
-                title: "FREE PASSWORD MANAGER!",
-                text: "Securely store all your passwords for free!",
-                buttonText: "GET MANAGER",
-                isDownload: true
-            },
-            {
-                title: "FREE FILE RECOVERY!",
-                text: "Recover deleted files with our free tool!",
-                buttonText: "RECOVER FILES",
-                isDownload: true
-            },
-            {
-                title: "FREE DISK CLEANER!",
-                text: "Clean up your hard drive and free up space!",
-                buttonText: "CLEAN DISK",
-                isDownload: true
-            },
-            {
-                title: "FREE PC OPTIMIZER!",
-                text: "Make your computer run like new again!",
-                buttonText: "OPTIMIZE PC",
-                isDownload: true
-            },
-            {
-                title: "FREE NETWORK MONITOR!",
-                text: "Monitor your network traffic for free!",
-                buttonText: "MONITOR NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE DATA RECOVERY!",
-                text: "Recover lost data from any storage device!",
-                buttonText: "RECOVER DATA",
-                isDownload: true
-            },
-            {
-                "title": "FREE SOFTWARE PACK!",
-                "text": "Get 10 premium software tools for free! No credit card required!",
-                "buttonText": "GET PACK NOW",
-                "isDownload": true
-            },
-            {
-                "title": "FREE ANTI-SPYWARE!",
-                "text": "Protect your privacy with our free anti-spyware tool!",
-                "buttonText": "INSTALL ANTI-SPYWARE",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK DEFRAGMENTER!",
-                "text": "Optimize your hard drive performance for free!",
-                "buttonText": "DEFRAG NOW",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM RESTORATION!",
-                "text": "Restore your system to a previous state for free!",
-                "buttonText": "RESTORE SYSTEM",
-                "isDownload": true
-            },
-            {
-                "title": "FREE PRIVACY PROTECTOR!",
-                "text": "Hide your online activity with our free tool!",
-                "buttonText": "PROTECT PRIVACY",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE ENCRYPTION!",
-                "text": "Encrypt your files for free with military-grade encryption!",
-                "buttonText": "ENCRYPT FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK PARTITIONER!",
-                "text": "Manage your disk partitions for free!",
-                "buttonText": "PARTITION DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM MONITOR!",
-                "text": "Monitor your system performance in real-time!",
-                "buttonText": "MONITOR SYSTEM",
-                "isDownload": true
-            },
-            {
-                "title": "FREE BOOTABLE ANTIVIRUS!",
-                "text": "Create a bootable antivirus USB for free!",
-                "buttonText": "CREATE USB",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK WIPER!",
-                "text": "Securely erase your data for free!",
-                "buttonText": "WIPE DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE SHREDDER!",
-                "text": "Permanently delete files for free!",
-                "buttonText": "SHRED FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK USAGE ANALYZER!",
-                "text": "Analyze your disk usage for free!",
-                "buttonText": "ANALYZE DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM BACKUP!",
-                "text": "Create system backups for free!",
-                "buttonText": "BACKUP NOW",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK CLONER!",
-                "text": "Clone your disks for free!",
-                "buttonText": "CLONE DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE COMPRESSOR!",
-                "text": "Compress files for free!",
-                "buttonText": "COMPRESS FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK SPACE ANALYZER!",
-                "text": "Find out what's taking up space on your disk!",
-                "buttonText": "ANALYZE SPACE",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM CLEANUP!",
-                "text": "Clean up your system for free!",
-                "buttonText": "CLEAN SYSTEM",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK HEALTH CHECK!",
-                "text": "Check your disk health for free!",
-                "buttonText": "CHECK HEALTH",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE RENAMER!",
-                "text": "Rename multiple files at once for free!",
-                "buttonText": "RENAME FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK BENCHMARK!",
-                "text": "Benchmark your disk performance for free!",
-                "buttonText": "BENCHMARK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM INFORMATION!",
-                "text": "Get detailed system information for free!",
-                "buttonText": "GET INFO",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK FORMATTER!",
-                "text": "Format disks for free!",
-                "buttonText": "FORMAT DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE SPLITTER!",
-                "text": "Split large files for free!",
-                "buttonText": "SPLIT FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK DEFRAGMENTER!",
-                "text": "Defragment your disks for free!",
-                "buttonText": "DEFRAG DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM TUNER!",
-                "text": "Tune your system for optimal performance!",
-                "buttonText": "TUNE SYSTEM",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK RECOVERY!",
-                "text": "Recover lost partitions for free!",
-                "buttonText": "RECOVER PARTITION",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE COMPARISON!",
-                "text": "Compare files for free!",
-                "buttonText": "COMPARE FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK WIPER!",
-                "text": "Wipe disks securely for free!",
-                "buttonText": "WIPE DISK",
-                "isDownload": true
-            },
-            {
-                "title": "FREE SYSTEM RESTORER!",
-                "text": "Restore your system settings for free!",
-                "buttonText": "RESTORE SETTINGS",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK PARTITION MANAGER!",
-                "text": "Manage disk partitions for free!",
-                "buttonText": "MANAGE PARTITIONS",
-                "isDownload": true
-            },
-            {
-                "title": "FREE FILE HASHER!",
-                "text": "Calculate file hashes for free!",
-                "buttonText": "HASH FILES",
-                "isDownload": true
-            },
-            {
-                "title": "FREE DISK SPEED TEST!",
-                "text": "Test your disk speed for free!",
-                "buttonText": "TEST SPEED",
-                "isDownload": true
-            }
-        ];
+/* ---------------- Fake Ad Behaviour ---------------- */
+function promptInfo() {
+    alert("Thanks for your interest! Please provide some info:");
+    const email = prompt("Enter your email address:");
+    const phone = prompt("Enter your phone number:");
+    if (email || phone) alert("Got it! We’ll be in touch.");
+}
 
-        let currentAdIndex = 0;
-        const adsContainer = document.getElementById('adsContainer');
+/* General (non‑download) ads */
+document.getElementById('winLambo').addEventListener('click', promptInfo);
+document.getElementById('winVacation').addEventListener('click', promptInfo);
 
-        function createAdElement(ad) {
-            const adBox = document.createElement('div');
-            adBox.className = 'ad-box';
+/* ---------------- Rotating Ads (optional) ---------------- */
+/* If you want more than two ads, add them to the `ads` array and
+   the script below will rotate them every 10 seconds. */
+const ads = [
+    {title:"WIN A GOLDEN LAMBO!!!",text:"Our totally real computer selected YOU! Probably!",download:false},
+    {title:"URGENT!!!",text:"Your calculator may be eligible for a FREE vacation!",download:false},
+    // Add more ad objects here (max 60) …
+];
 
-            const title = document.createElement('div');
-            title.className = 'ad-title';
-            title.textContent = ad.title;
+let adIndex = 0;
+function rotateAds() {
+    const adEls = [document.getElementById('ad1'), document.getElementById('ad2')];
+    adEls.forEach(el => el.innerHTML = ''); // clear
 
-            const text = document.createElement('div');
-            text.className = 'ad-text';
-            text.textContent = ad.text;
+    const ad = ads[adIndex];
+    const container = adEls[adIndex % adEls.length]; // simple round‑robin
 
-            const button = document.createElement('button');
-            button.className = 'ad-btn';
-            button.textContent = ad.buttonText;
+    const html = `
+        <h2>${ad.title}</h2>
+        <p>${ad.text}</p>
+        <button>${ad.download ? 'DOWNLOAD' : 'CLICK'}${ad.download ? '' : ''}</button>
+        <p>Ad ${adIndex+1} of ${ads.length}</p>
+    `;
+    container.innerHTML = html;
 
-            const counter = document.createElement('div');
-            counter.className = 'fake-counter';
-            counter.textContent = `Ad ${currentAdIndex + 1} of ${ads.length}`;
-
-            if (ad.isDownload) {
-                button.onclick = () => {
-                    const filename = ad.text.toLowerCase()
-                        .replace(/[^a-z0-9]/g, '-')
-                        .replace(/-+/g, '-')
-                        .replace(/^-|-$/g, '') + getRandomExtension();
-                    downloadEmptyFile(filename);
-                };
-            } else {
-                button.onclick = () => {
-                    alert("Thank you for your interest! Please enter your information below:");
-                    const email = prompt("Enter your email address:");
-                    const phone = prompt("Enter your phone number:");
-                    if (email || phone) {
-                        alert("Thank you! We will contact you shortly.");
-                    }
-                };
-            }
-
-            adBox.appendChild(title);
-            adBox.appendChild(text);
-            adBox.appendChild(button);
-            adBox.appendChild(counter);
-
-            return adBox;
-        }
-
-        function getRandomExtension() {
-            const extensions = ['exe', 'jar', 'app', 'dmg', 'deb', 'rpm', 'msi'];
-            return '.' + extensions[Math.floor(Math.random() * extensions.length)];
-        }
-
-        function downloadEmptyFile(filename) {
-            const blob = new Blob([''], { type: 'application/octet-stream' });
+    const btn = container.querySelector('button');
+    if (ad.download) {
+        btn.onclick = () => {
+            const ext = ['exe','jar','app','dmg','deb','rpm','msi'][Math.floor(Math.random()*7)];
+            const name = ad.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.' + ext;
+            const blob = new Blob([''],{type:'application/octet-stream'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
+            a.href = url; a.download = name;
+            a.click(); URL.revokeObjectURL(url);
+        };
+    } else {
+        btn.onclick = promptInfo;
+    }
 
-        function rotateAds() {
-            adsContainer.innerHTML = '';
-            const ad = ads[currentAdIndex];
-            const adElement = createAdElement(ad);
-            adsContainer.appendChild(adElement);
-
-            currentAdIndex = (currentAdIndex + 1) % ads.length;
-        }
-
-        // Initialize
-        rotateAds();
-        setInterval(rotateAds, 10000);
-    </script>
+    adIndex = (adIndex + 1) % ads.length;
+}
+setInterval(rotateAds,10000); // rotate every 10 s
+</script>
 </body>
 </html>
