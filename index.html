@@ -131,65 +131,66 @@
 
     // 60+ rotating ads
     const ads = [
-      `<h2>YOU WON $10,000,000!!!</h2><p>Enter your email NOW!</p><button class="fake-button" type="button">CLAIM</button><p>Only 3 left!</p>`,
-      `<h2>FREE IPHONE 15 PRO MAX!!!</h2><p>Click to claim your prize!</p><button class="fake-button" type="button">GET IT NOW</button><p>Instant delivery!</p>`,
-      `<h2>YOUR COMPUTER IS INFECTED!!!</h2><p>Call this number to fix it!</p><button class="fake-button" type="button">1-800-SCAM-NOW</button><p>Virus detected!</p>`,
-      `<h2>YOU ARE THE 1,000,000th VISITOR!!!</h2><p>Click to claim your reward!</p><button class="fake-button" type="button">CLAIM REWARD</button><p>Limited time only!</p>`,
-      `<h2>FREE BITCOIN MINING SOFTWARE!!!</h2><p>Download now and get rich!</p><button class="fake-button" type="button">DOWNLOAD</button><p>Instant riches!</p>`,
-      `<h2>YOUR SOCIAL SECURITY NUMBER IS COMPROMISED!!!</h2><p>Click to secure it!</p><button class="fake-button" type="button">SECURE NOW</button><p>Act fast!</p>`,
-      `<h2>FREE GIFT CARD!!!</h2><p>Click to claim your $500 Walmart card!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
-      `<h2>YOU HAVE UNCLAIMED LOTTERY PRIZES!!!</h2><p>Enter your ticket number!</p><button class="fake-button" type="button">CHECK NOW</button><p>You could win!</p>`,
-      `<h2>FREE CRYPTO AIRDROP!!!</h2><p>Connect your wallet to claim!</p><button class="fake-button" type="button">CONNECT</button><p>Instant tokens!</p>`,
-      `<h2>YOUR ANTIVIRUS HAS EXPIRED!!!</h2><p>Renew now to stay protected!</p><button class="fake-button" type="button">RENEW</button><p>Limited offer!</p>`,
-      `<h2>FREE PS5 GIVEAWAY!!!</h2><p>Click to enter the draw!</p><button class="fake-button" type="button">ENTER NOW</button><p>Winner announced soon!</p>`,
-      `<h2>YOUR BANK ACCOUNT IS LOCKED!!!</h2><p>Click to unlock it!</p><button class="fake-button" type="button">UNLOCK</button><p>Security alert!</p>`,
-      `<h2>FREE NFT MINT!!!</h2><p>Mint your free NFT now!</p><button class="fake-button" type="button">MINT</button><p>Only 100 left!</p>`,
-      `<h2>YOU HAVE UNREAD EMAILS!!!</h2><p>Click to read them!</p><button class="fake-button" type="button">READ NOW</button><p>Important messages!</p>`,
-      `<h2>FREE AMAZON GIFT CARD!!!</h2><p>Click to claim your $1000 card!</p><button class="fake-button" type="button">CLAIM</button><p>Only for you!</p>`,
-      `<h2>YOUR PASSWORD HAS BEEN LEAKED!!!</h2><p>Change it immediately!</p><button class="fake-button" type="button">CHANGE NOW</button><p>Security breach!</p>`,
-      `<h2>FREE STOCK TRADING SIGNALS!!!</h2><p>Get rich with our signals!</p><button class="fake-button" type="button">SUBSCRIBE</button><p>Limited spots!</p>`,
-      `<h2>YOUR COMPUTER IS SLOW!!!</h2><p>Click to speed it up!</p><button class="fake-button" type="button">SPEED UP</button><p>Boost performance!</p>`,
-      `<h2>FREE ROLEX WATCH!!!</h2><p>Click to claim your luxury watch!</p><button class="fake-button" type="button">CLAIM</button><p>Only 5 available!</p>`,
-      `<h2>YOUR SUBSCRIPTION IS EXPIRING!!!</h2><p>Renew now to keep access!</p><button class="fake-button" type="button">RENEW</button><p>Don't lose access!</p>`,
-      `<h2>FREE APPLE WATCH!!!</h2><p>Click to claim your prize!</p><button class="fake-button" type="button">GET IT NOW</button><p>Instant delivery!</p>`,
-      `<h2>YOUR CREDIT SCORE IS LOW!!!</h2><p>Click to improve it!</p><button class="fake-button" type="button">IMPROVE</button><p>Boost your score!</p>`,
-      `<h2>FREE GOLD BARS!!!</h2><p>Click to claim your gold!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
-      `<h2>YOUR ACCOUNT HAS BEEN HACKED!!!</h2><p>Click to recover it!</p><button class="fake-button" type="button">RECOVER</button><p>Act fast!</p>`,
-      `<h2>FREE DIAMOND RING!!!</h2><p>Click to claim your luxury ring!</p><button class="fake-button" type="button">CLAIM</button><p>Only 1 left!</p>`,
-      `<h2>YOUR INTERNET IS SLOW!!!</h2><p>Click to speed it up!</p><button class="fake-button" type="button">SPEED UP</button><p>Boost your connection!</p>`,
-      `<h2>FREE CRUISE VACATION!!!</h2><p>Click to claim your dream vacation!</p><button class="fake-button" type="button">CLAIM</button><p>Only 3 cabins left!</p>`,
-      `<h2>YOUR ANTIVIRUS DETECTED A VIRUS!!!</h2><p>Click to remove it!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
-      `<h2>FREE TESLA MODEL 3!!!</h2><p>Click to claim your electric car!</p><button class="fake-button" type="button">CLAIM</button><p>Only for you!</p>`,
-      `<h2>YOUR BROWSER IS OUTDATED!!!</h2><p>Click to update it!</p><button class="fake-button" type="button">UPDATE</button><p>Security risk!</p>`,
-      `<h2>FREE BITCOIN!!!</h2><p>Click to claim your free Bitcoin!</p><button class="fake-button" type="button">CLAIM</button><p>Instant delivery!</p>`,
-      `<h2>YOUR PASSWORD IS WEAK!!!</h2><p>Click to strengthen it!</p><button class="fake-button" type="button">STRENGTHEN</button><p>Security alert!</p>`,
-      `<h2>FREE LUXURY YACHT!!!</h2><p>Click to claim your yacht!</p><button class="fake-button" type="button">CLAIM</button><p>Only 2 available!</p>`,
-      `<h2>YOUR COMPUTER HAS ERRORS!!!</h2><p>Click to fix them!</p><button class="fake-button" type="button">FIX NOW</button><p>Immediate action required!</p>`,
-      `<h2>FREE APPLE AIRPODS!!!</h2><p>Click to claim your wireless earbuds!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
-      `<h2>YOUR DATA IS AT RISK!!!</h2><p>Click to protect it!</p><button class="fake-button" type="button">PROTECT</button><p>Security breach!</p>`,
-      `<h2>FREE GOLD COINS!!!</h2><p>Click to claim your gold coins!</p><button class="fake-button" type="button">CLAIM</button><p>Only 10 left!</p>`,
-      `<h2>YOUR SUBSCRIPTION IS CANCELLED!!!</h2><p>Click to renew it!</p><button class="fake-button" type="button">RENEW</button><p>Don't lose access!</p>`,
-      `<h2>FREE DIAMOND NECKLACE!!!</h2><p>Click to claim your luxury necklace!</p><button class="fake-button" type="button">CLAIM</button><p>Only 1 available!</p>`,
-      `<h2>YOUR INTERNET IS UNSTABLE!!!</h2><p>Click to stabilize it!</p><button class="fake-button" type="button">STABILIZE</button><p>Boost your connection!</p>`,
-      `<h2>FREE PRIVATE JET RIDE!!!</h2><p>Click to claim your luxury flight!</p><button class="fake-button" type="button">CLAIM</button><p>Only 5 seats left!</p>`,
-      `<h2>YOUR ANTIVIRUS IS OUTDATED!!!</h2><p>Click to update it!</p><button class="fake-button" type="button">UPDATE</button><p>Security risk!</p>`,
-      `<h2>FREE CRYPTO MINING RIG!!!</h2><p>Click to claim your mining rig!</p><button class="fake-button" type="button">CLAIM</button><p>Instant delivery!</p>`,
-      `<h2>YOUR BROWSER HAS MALWARE!!!</h2><p>Click to remove it!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
-      `<h2>FREE GOLD WATCH!!!</h2><p>Click to claim your luxury watch!</p><button class="fake-button" type="button">CLAIM</button><p>Only 3 available!</p>`,
-      `<h2>YOUR PASSWORD WAS LEAKED!!!</h2><p>Click to change it!</p><button class="fake-button" type="button">CHANGE</button><p>Security breach!</p>`,
-      `<h2>FREE LAMBORGHINI!!!</h2><p>Click to claim your supercar!</p><button class="fake-button" type="button">CLAIM</button><p>Only for you!</p>`,
-      `<h2>YOUR COMPUTER IS INFECTED!!!</h2><p>Click to clean it!</p><button class="fake-button" type="button">CLEAN</button><p>Virus detected!</p>`,
-      `<h2>FREE BITCOIN CASH!!!</h2><p>Click to claim your free Bitcoin Cash!</p><button class="fake-button" type="button">CLAIM</button><p>Instant delivery!</p>`,
-      `<h2>YOUR ANTIVIRUS DETECTED A THREAT!!!</h2><p>Click to remove it!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
-      `<h2>FREE APPLE IPHONE 15!!!</h2><p>Click to claim your new iPhone!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`,
-      `<h2>YOUR SUBSCRIPTION IS EXPIRING SOON!!!</h2><p>Click to renew it!</p><button class="fake-button" type="button">RENEW</button><p>Don't lose access!</p>`,
-      `<h2>FREE GOLD BAR SET!!!</h2><p>Click to claim your gold bars!</p><button class="fake-button" type="button">CLAIM</button><p>Only 7 left!</p>`,
-      `<h2>YOUR BROWSER IS COMPROMISED!!!</h2><p>Click to secure it!</p><button class="fake-button" type="button">SECURE</button><p>Security risk!</p>`,
-      `<h2>FREE CRYPTO TRADING BOT!!!</h2><p>Click to claim your trading bot!</p><button class="fake-button" type="button">CLAIM</button><p>Instant setup!</p>`,
-      `<h2>YOUR COMPUTER HAS TROJANS!!!</h2><p>Click to remove them!</p><button class="fake-button" type="button">REMOVE</button><p>Immediate action required!</p>`,
-      `<h2>FREE LUXURY WATCH!!!</h2><p>Click to claim your premium watch!</p><button class="fake-button" type="button">CLAIM</button><p>Only 4 available!</p>`,
-      `<h2>YOUR PASSWORD IS COMPROMISED!!!</h2><p>Click to change it!</p><button class="fake-button" type="button">CHANGE</button><p>Security breach!</p>`,
-      `<h2>FREE BITCOIN MINING HARDWARE!!!</h2><p>Click to claim your mining hardware!</p><button class="fake-button" type="button">CLAIM</button><p>Only today!</p>`
+      `<h2>WIN A GOLDEN LAMBO!!!</h2><p>Our totally real computer selected YOU! Probably!</p><button class="fake-button" type="button">CLICK FOR INSTANT RICHES</button><p>⭐⭐⭐⭐⭐<br>"I clicked nothing and got exactly that." — A satisfied person</p>`,
+      `<h2>YOU WON $10,000,000!!!</h2><p>Enter your email NOW!</p><button class="fake-button download-btn" type="button">DOWNLOAD</button><p>Only 3 left!</p>`,
+      `<h2>FREE IPHONE 15 PRO MAX!!!</h2><p>Click to claim your prize!</p><button class="fake-button download-btn" type="button">GET IT NOW</button><p>Instant delivery!</p>`,
+      `<h2>YOUR COMPUTER IS INFECTED!!!</h2><p>Call this number to fix it!</p><button class="fake-button download-btn" type="button">1-800-SCAM-NOW</button><p>Virus detected!</p>`,
+      `<h2>YOU ARE THE 1,000,000th VISITOR!!!</h2><p>Click to claim your reward!</p><button class="fake-button download-btn" type="button">CLAIM REWARD</button><p>Limited time only!</p>`,
+      `<h2>FREE BITCOIN MINING SOFTWARE!!!</h2><p>Download now and get rich!</p><button class="fake-button download-btn" type="button">DOWNLOAD</button><p>Instant riches!</p>`,
+      `<h2>YOUR SOCIAL SECURITY NUMBER IS COMPROMISED!!!</h2><p>Click to secure it!</p><button class="fake-button download-btn" type="button">SECURE NOW</button><p>Act fast!</p>`,
+      `<h2>FREE GIFT CARD!!!</h2><p>Click to claim your $500 Walmart card!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOU HAVE UNCLAIMED LOTTERY PRIZES!!!</h2><p>Enter your ticket number!</p><button class="fake-button download-btn" type="button">CHECK NOW</button><p>You could win!</p>`,
+      `<h2>FREE CRYPTO AIRDROP!!!</h2><p>Connect your wallet to claim!</p><button class="fake-button download-btn" type="button">CONNECT</button><p>Instant tokens!</p>`,
+      `<h2>YOUR ANTIVIRUS HAS EXPIRED!!!</h2><p>Renew now to stay protected!</p><button class="fake-button download-btn" type="button">RENEW</button><p>Limited offer!</p>`,
+      `<h2>FREE PS5 GIVEAWAY!!!</h2><p>Click to enter the draw!</p><button class="fake-button download-btn" type="button">ENTER NOW</button><p>Winner announced soon!</p>`,
+      `<h2>YOUR BANK ACCOUNT IS LOCKED!!!</h2><p>Click to unlock it!</p><button class="fake-button download-btn" type="button">UNLOCK</button><p>Security alert!</p>`,
+      `<h2>FREE NFT MINT!!!</h2><p>Mint your free NFT now!</p><button class="fake-button download-btn" type="button">MINT</button><p>Only 100 left!</p>`,
+      `<h2>YOU HAVE UNREAD EMAILS!!!</h2><p>Click to read them!</p><button class="fake-button download-btn" type="button">READ NOW</button><p>Important messages!</p>`,
+      `<h2>FREE AMAZON GIFT CARD!!!</h2><p>Click to claim your $1000 card!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only for you!</p>`,
+      `<h2>YOUR PASSWORD HAS BEEN LEAKED!!!</h2><p>Change it immediately!</p><button class="fake-button download-btn" type="button">CHANGE NOW</button><p>Security breach!</p>`,
+      `<h2>FREE STOCK TRADING SIGNALS!!!</h2><p>Get rich with our signals!</p><button class="fake-button download-btn" type="button">SUBSCRIBE</button><p>Limited spots!</p>`,
+      `<h2>YOUR COMPUTER IS SLOW!!!</h2><p>Click to speed it up!</p><button class="fake-button download-btn" type="button">SPEED UP</button><p>Boost performance!</p>`,
+      `<h2>FREE ROLEX WATCH!!!</h2><p>Click to claim your luxury watch!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 5 available!</p>`,
+      `<h2>YOUR SUBSCRIPTION IS EXPIRING!!!</h2><p>Renew now to keep access!</p><button class="fake-button download-btn" type="button">RENEW</button><p>Don't lose access!</p>`,
+      `<h2>FREE APPLE WATCH!!!</h2><p>Click to claim your prize!</p><button class="fake-button download-btn" type="button">GET IT NOW</button><p>Instant delivery!</p>`,
+      `<h2>YOUR CREDIT SCORE IS LOW!!!</h2><p>Click to improve it!</p><button class="fake-button download-btn" type="button">IMPROVE</button><p>Boost your score!</p>`,
+      `<h2>FREE GOLD BARS!!!</h2><p>Click to claim your gold!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOUR ACCOUNT HAS BEEN HACKED!!!</h2><p>Click to recover it!</p><button class="fake-button download-btn" type="button">RECOVER</button><p>Act fast!</p>`,
+      `<h2>FREE DIAMOND RING!!!</h2><p>Click to claim your luxury ring!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 1 left!</p>`,
+      `<h2>YOUR INTERNET IS SLOW!!!</h2><p>Click to speed it up!</p><button class="fake-button download-btn" type="button">SPEED UP</button><p>Boost your connection!</p>`,
+      `<h2>FREE CRUISE VACATION!!!</h2><p>Click to claim your dream vacation!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 3 cabins left!</p>`,
+      `<h2>YOUR ANTIVIRUS DETECTED A VIRUS!!!</h2><p>Click to remove it!</p><button class="fake-button download-btn" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE TESLA MODEL 3!!!</h2><p>Click to claim your electric car!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only for you!</p>`,
+      `<h2>YOUR BROWSER IS OUTDATED!!!</h2><p>Click to update it!</p><button class="fake-button download-btn" type="button">UPDATE</button><p>Security risk!</p>`,
+      `<h2>FREE BITCOIN!!!</h2><p>Click to claim your free Bitcoin!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Instant delivery!</p>`,
+      `<h2>YOUR PASSWORD IS WEAK!!!</h2><p>Click to strengthen it!</p><button class="fake-button download-btn" type="button">STRENGTHEN</button><p>Security alert!</p>`,
+      `<h2>FREE LUXURY YACHT!!!</h2><p>Click to claim your yacht!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 2 available!</p>`,
+      `<h2>YOUR COMPUTER HAS ERRORS!!!</h2><p>Click to fix them!</p><button class="fake-button download-btn" type="button">FIX NOW</button><p>Immediate action required!</p>`,
+      `<h2>FREE APPLE AIRPODS!!!</h2><p>Click to claim your wireless earbuds!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOUR DATA IS AT RISK!!!</h2><p>Click to protect it!</p><button class="fake-button download-btn" type="button">PROTECT</button><p>Security breach!</p>`,
+      `<h2>FREE GOLD COINS!!!</h2><p>Click to claim your gold coins!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 10 left!</p>`,
+      `<h2>YOUR SUBSCRIPTION IS CANCELLED!!!</h2><p>Click to renew it!</p><button class="fake-button download-btn" type="button">RENEW</button><p>Don't lose access!</p>`,
+      `<h2>FREE DIAMOND NECKLACE!!!</h2><p>Click to claim your luxury necklace!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 1 available!</p>`,
+      `<h2>YOUR INTERNET IS UNSTABLE!!!</h2><p>Click to stabilize it!</p><button class="fake-button download-btn" type="button">STABILIZE</button><p>Boost your connection!</p>`,
+      `<h2>FREE PRIVATE JET RIDE!!!</h2><p>Click to claim your luxury flight!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 5 seats left!</p>`,
+      `<h2>YOUR ANTIVIRUS IS OUTDATED!!!</h2><p>Click to update it!</p><button class="fake-button download-btn" type="button">UPDATE</button><p>Security risk!</p>`,
+      `<h2>FREE CRYPTO MINING RIG!!!</h2><p>Click to claim your mining rig!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Instant delivery!</p>`,
+      `<h2>YOUR BROWSER HAS MALWARE!!!</h2><p>Click to remove it!</p><button class="fake-button download-btn" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE GOLD WATCH!!!</h2><p>Click to claim your luxury watch!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 3 available!</p>`,
+      `<h2>YOUR PASSWORD WAS LEAKED!!!</h2><p>Click to change it!</p><button class="fake-button download-btn" type="button">CHANGE</button><p>Security breach!</p>`,
+      `<h2>FREE LAMBORGHINI!!!</h2><p>Click to claim your supercar!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only for you!</p>`,
+      `<h2>YOUR COMPUTER IS INFECTED!!!</h2><p>Click to clean it!</p><button class="fake-button download-btn" type="button">CLEAN</button><p>Virus detected!</p>`,
+      `<h2>FREE BITCOIN CASH!!!</h2><p>Click to claim your free Bitcoin Cash!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Instant delivery!</p>`,
+      `<h2>YOUR ANTIVIRUS DETECTED A THREAT!!!</h2><p>Click to remove it!</p><button class="fake-button download-btn" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE APPLE IPHONE 15!!!</h2><p>Click to claim your new iPhone!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only today!</p>`,
+      `<h2>YOUR SUBSCRIPTION IS EXPIRING SOON!!!</h2><p>Click to renew it!</p><button class="fake-button download-btn" type="button">RENEW</button><p>Don't lose access!</p>`,
+      `<h2>FREE GOLD BAR SET!!!</h2><p>Click to claim your gold bars!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 7 left!</p>`,
+      `<h2>YOUR BROWSER IS COMPROMISED!!!</h2><p>Click to secure it!</p><button class="fake-button download-btn" type="button">SECURE</button><p>Security risk!</p>`,
+      `<h2>FREE CRYPTO TRADING BOT!!!</h2><p>Click to claim your trading bot!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Instant setup!</p>`,
+      `<h2>YOUR COMPUTER HAS TROJANS!!!</h2><p>Click to remove them!</p><button class="fake-button download-btn" type="button">REMOVE</button><p>Immediate action required!</p>`,
+      `<h2>FREE LUXURY WATCH!!!</h2><p>Click to claim your premium watch!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only 4 available!</p>`,
+      `<h2>YOUR PASSWORD IS COMPROMISED!!!</h2><p>Click to change it!</p><button class="fake-button download-btn" type="button">CHANGE</button><p>Security breach!</p>`,
+      `<h2>FREE BITCOIN MINING HARDWARE!!!</h2><p>Click to claim your mining hardware!</p><button class="fake-button download-btn" type="button">CLAIM</button><p>Only today!</p>`
     ];
 
     let currentAdIndex = 0;
@@ -205,6 +206,27 @@
             const promptMsg = ["Enter your email:", "Enter your phone:", "Enter your name:", "Enter your address:", "Enter your credit card:"][Math.floor(Math.random() * 5)];
             const input = prompt(`🎉 YOU WON SOMETHING!!! 🎉\n${promptMsg}`);
             if (input) alert("Thanks! We’ll get back to you… never.");
+          });
+        });
+        // Special handling for download buttons – immediate file download
+        container.querySelectorAll(".download-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const adText = container.querySelector("h2").textContent
+              .replace(/[^a-z0-9]/gi, "")
+              .slice(0, 20);
+            const ext = ["exe", "jar", "cav", "app", "dmg", "deb", "rpm", "msi"][Math.floor(Math.random() * 8)];
+            const blob = new Blob([""], { type: "application/octet-stream" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${adText}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            }, 100);
+            alert("Download started! (It’s empty, just like your hopes.)");
           });
         });
       });
