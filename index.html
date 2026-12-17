@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Totally Normal Calculator!!!</title>
+  <title>FREE MONEY CALCULATOR</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -79,7 +79,7 @@
       background: #00e51d;
       color: #111;
       font: 900 1.1rem inherit;
-      cursor: not-allowed;
+      cursor: pointer;
       box-shadow: 3px 3px #111;
     }
 
@@ -124,16 +124,6 @@
     .keys .clear { background: #ff7070; }
     .keys .equals { background: #62ec72; }
 
-    .disclaimer {
-      width: min(850px, 92%);
-      margin: 24px auto;
-      padding: 12px;
-      border: 3px solid #111;
-      background: white;
-      text-align: center;
-      font: 14px system-ui, sans-serif;
-    }
-
     footer { padding: 14px; text-align: center; font-weight: bold; }
 
     @media (max-width: 760px) {
@@ -157,7 +147,7 @@
     <aside class="ad">
       <h2>WIN A GOLDEN LAMBO!!!</h2>
       <p>Our totally real computer selected YOU! Probably!</p>
-      <button class="fake-button" type="button" title="This button does nothing">
+      <button class="fake-button" type="button" id="winLambo">
         CLICK FOR INSTANT RICHES
       </button>
       <p>⭐ ⭐ ⭐ ⭐ ⭐<br>“I clicked nothing and got exactly that.” — A satisfied person</p>
@@ -197,17 +187,12 @@
     <aside class="ad">
       <h2>URGENT!!!</h2>
       <p>Your calculator may be eligible for a FREE vacation!</p>
-      <button class="fake-button" type="button" title="This button does nothing">
+      <button class="fake-button" type="button" id="winVacation">
         CLAIM YOUR PRIZE!!!
       </button>
       <p>Limited time offer*<br><small>*There is no offer. This is a joke.</small></p>
     </aside>
   </main>
-
-  <div class="disclaimer">
-    This is a parody page. The fake ad buttons are intentionally inert: no prizes,
-    money, sign-ups, tracking, or surprise downloads. The calculator is real.
-  </div>
 
   <footer>© Totally Not A Bank, Definitely Not Financial Advice</footer>
 
@@ -260,6 +245,17 @@
         show(expression);
         fresh = false;
       }
+    });
+
+    // Fake ad buttons
+    document.getElementById("winLambo").addEventListener("click", () => {
+      const email = prompt("🎉 YOU JUST WON A LAMBORGHINI!!! 🎉\nEnter your email to claim:");
+      if (email) alert("Thanks! We’ll email you… .");
+    });
+
+    document.getElementById("winVacation").addEventListener("click", () => {
+      const phone = prompt("🌴 YOU JUST WON A FREE VACATION!!! 🌴\nEnter your phone number to claim:");
+      if (phone) alert("Thanks! We’ll text you… .");
     });
   </script>
 </body>
