@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FREE CALCULATOR PRO MAX ULTRA</title>
+    <title>Ultimate Calculator Pro™</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Comic+Sans+MS&family=Impact&display=swap');
 
@@ -12,10 +12,10 @@
             padding: 0;
             font-family: 'Comic Sans MS', cursive, sans-serif;
             background: linear-gradient(45deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #7700ff);
-            background-size: 600% 600%;
+            background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #ff0000;
+            text-shadow: 2px 2px 0px #000;
             overflow-x: hidden;
         }
 
@@ -27,188 +27,186 @@
 
         .ticker {
             background: #ff0000;
-            color: white;
+            color: #ffff00;
             padding: 10px;
             font-family: 'Impact', sans-serif;
-            font-size: 18px;
+            font-size: 24px;
             text-align: center;
             overflow: hidden;
             white-space: nowrap;
-            border-bottom: 3px dashed yellow;
+            border-bottom: 3px dashed #00ff00;
+            box-shadow: 0 0 10px #ffff00;
+        }
+
+        .ticker span {
+            display: inline-block;
+            padding-left: 100%;
             animation: ticker 20s linear infinite;
         }
 
         @keyframes ticker {
-            0% { transform: translateX(100%); }
+            0% { transform: translateX(0); }
             100% { transform: translateX(-100%); }
         }
 
         .container {
             max-width: 800px;
             margin: 20px auto;
+            background: rgba(0, 0, 0, 0.7);
             padding: 20px;
-            background: rgba(0,0,0,0.7);
             border-radius: 15px;
-            border: 5px solid gold;
-            box-shadow: 0 0 20px gold;
+            border: 5px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
         }
 
         h1 {
             font-family: 'Impact', sans-serif;
             text-align: center;
-            color: gold;
-            text-decoration: underline;
-            font-size: 2.5em;
-            margin-bottom: 20px;
+            color: #ff0000;
+            text-shadow: 3px 3px 0px #000;
+            margin-bottom: 30px;
         }
 
         .calculator {
-            background: rgba(0,0,0,0.5);
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            border: 2px solid #ff0000;
-        }
-
-        .display {
-            background: #000;
-            color: #0f0;
-            font-size: 2em;
-            padding: 15px;
-            text-align: right;
-            border-radius: 5px;
-            margin-bottom: 15px;
-            border: 2px solid #ff0000;
-            font-family: monospace;
-        }
-
-        .buttons {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
+            margin-bottom: 30px;
         }
 
-        button {
-            padding: 15px;
-            font-size: 1.2em;
+        .btn {
+            padding: 20px;
+            font-size: 24px;
             font-family: 'Comic Sans MS', cursive, sans-serif;
             background: #ff0000;
-            color: white;
-            border: none;
-            border-radius: 5px;
+            color: #ffff00;
+            border: 3px solid #00ff00;
+            border-radius: 10px;
             cursor: pointer;
             transition: all 0.2s;
-            font-weight: bold;
+            box-shadow: 0 0 10px #ffff00;
         }
 
-        button:hover {
-            background: #ff4444;
+        .btn:hover {
+            background: #ff7700;
             transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .display {
+            grid-column: 1 / -1;
+            padding: 20px;
+            font-size: 36px;
+            background: #000;
+            color: #00ff00;
+            text-align: right;
+            border: 3px solid #ff0000;
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px #ff0000;
         }
 
         .ads-container {
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            margin-top: 20px;
+            gap: 20px;
+            margin-top: 30px;
         }
 
         .ad-box {
-            background: rgba(0,0,0,0.7);
-            padding: 15px;
-            border-radius: 10px;
-            border: 3px solid gold;
+            background: #000;
+            border: 5px solid #ff0000;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
             transform: rotate(-2deg);
-            transition: all 0.5s;
-            position: relative;
-            overflow: hidden;
+            box-shadow: 0 0 20px #ff0000;
+            transition: transform 0.5s;
         }
 
         .ad-box:hover {
             transform: rotate(0deg) scale(1.02);
-            box-shadow: 0 0 15px gold;
         }
 
         .ad-title {
             font-family: 'Impact', sans-serif;
-            color: gold;
-            margin-bottom: 10px;
-            font-size: 1.5em;
+            color: #ff0000;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px #000;
         }
 
         .ad-text {
-            margin-bottom: 15px;
-            line-height: 1.4;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            color: #ffff00;
+            font-size: 18px;
+            margin-bottom: 20px;
         }
 
-        .ad-button {
+        .ad-btn {
             background: #ff0000;
-            color: white;
-            border: none;
-            padding: 10px 20px;
+            color: #ffff00;
+            border: 3px solid #00ff00;
+            padding: 15px 30px;
             font-family: 'Comic Sans MS', cursive, sans-serif;
-            font-weight: bold;
+            font-size: 18px;
             cursor: pointer;
-            border-radius: 5px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ffff00;
             transition: all 0.2s;
         }
 
-        .ad-button:hover {
-            background: #ff4444;
+        .ad-btn:hover {
+            background: #ff7700;
+            transform: scale(1.05);
         }
 
-        .fake-warning {
-            background: #ff0000;
-            color: white;
-            padding: 10px;
-            text-align: center;
-            font-family: 'Impact', sans-serif;
-            margin-top: 15px;
-            border-radius: 5px;
+        .ad-btn:active {
+            transform: scale(0.95);
         }
 
-        .counter {
-            text-align: center;
+        .fake-counter {
+            font-size: 14px;
+            color: #00ff00;
             margin-top: 10px;
-            font-size: 0.9em;
         }
     </style>
 </head>
 <body>
     <div class="ticker">
-        WINNERS WINNERS WINNERS!!! YOU ARE OUR 1,000,000TH VISITOR!!! CALL NOW 1-800-FAKE-NUMBERS!!! FREE FREE FREE!!!
+        <span>WARNING: YOUR COMPUTER HAS 3 VIRUSES! CLICK HERE TO SCAN NOW! • BANK ALERT! YOUR BANK ACCOUNT HAS SUSPICIOUS ACTIVITY! • DOWNLOAD OUR FREE CRYPTO MINER TODAY! • LIMITED TIME OFFER! ACT NOW! • YOUR SYSTEM IS INFECTED! CALL NOW FOR IMMEDIATE SUPPORT! • FREE GIFT CARD JUST FOR YOU! CLICK TO CLAIM! • WARNING: THIS SOFTWARE MAY CONTAIN MALWARE! • ACTIVATE YOUR FREE ANTIVIRUS NOW! • YOUR PRIVACY IS AT RISK! DOWNLOAD OUR VPN! •</span>
     </div>
 
     <div class="container">
-        <h1>FREE CALCULATOR PRO MAX ULTRA</h1>
+        <h1>ULTIMATE CALCULATOR PRO™</h1>
 
         <div class="calculator">
             <div class="display" id="display">0</div>
-            <div class="buttons">
-                <button onclick="clearDisplay()">C</button>
-                <button onclick="appendToDisplay('(')">(</button>
-                <button onclick="appendToDisplay(')')">)</button>
-                <button onclick="appendToDisplay('/')">/</button>
+            <button class="btn" onclick="clearDisplay()">C</button>
+            <button class="btn" onclick="appendToDisplay('(')">(</button>
+            <button class="btn" onclick="appendToDisplay(')')">)</button>
+            <button class="btn" onclick="appendToDisplay('/')">/</button>
 
-                <button onclick="appendToDisplay('7')">7</button>
-                <button onclick="appendToDisplay('8')">8</button>
-                <button onclick="appendToDisplay('9')">9</button>
-                <button onclick="appendToDisplay('*')">×</button>
+            <button class="btn" onclick="appendToDisplay('7')">7</button>
+            <button class="btn" onclick="appendToDisplay('8')">8</button>
+            <button class="btn" onclick="appendToDisplay('9')">9</button>
+            <button class="btn" onclick="appendToDisplay('*')">×</button>
 
-                <button onclick="appendToDisplay('4')">4</button>
-                <button onclick="appendToDisplay('5')">5</button>
-                <button onclick="appendToDisplay('6')">6</button>
-                <button onclick="appendToDisplay('-')">-</button>
+            <button class="btn" onclick="appendToDisplay('4')">4</button>
+            <button class="btn" onclick="appendToDisplay('5')">5</button>
+            <button class="btn" onclick="appendToDisplay('6')">6</button>
+            <button class="btn" onclick="appendToDisplay('-')">-</button>
 
-                <button onclick="appendToDisplay('1')">1</button>
-                <button onclick="appendToDisplay('2')">2</button>
-                <button onclick="appendToDisplay('3')">3</button>
-                <button onclick="appendToDisplay('+')">+</button>
+            <button class="btn" onclick="appendToDisplay('1')">1</button>
+            <button class="btn" onclick="appendToDisplay('2')">2</button>
+            <button class="btn" onclick="appendToDisplay('3')">3</button>
+            <button class="btn" onclick="appendToDisplay('+')">+</button>
 
-                <button onclick="appendToDisplay('0')">0</button>
-                <button onclick="appendToDisplay('.')">.</button>
-                <button onclick="calculate()">=</button>
-            </div>
+            <button class="btn" onclick="appendToDisplay('0')">0</button>
+            <button class="btn" onclick="appendToDisplay('.')">.</button>
+            <button class="btn" onclick="calculate()">=</button>
         </div>
 
         <div class="ads-container" id="adsContainer">
@@ -241,7 +239,7 @@
 
         function calculate() {
             try {
-                // Replace × with * for calculation
+                // Replace × with * for evaluation
                 const expression = currentDisplay.replace(/×/g, '*');
                 currentDisplay = eval(expression).toString();
                 updateDisplay();
@@ -255,429 +253,446 @@
         // Ad data
         const ads = [
             {
-                title: "YOU'VE WON A FREE IPHONE!",
-                text: "Congratulations! You are our 1,000,000th visitor! Click below to claim your prize now!",
-                buttonText: "CLAIM NOW",
-                isDownload: false
-            },
-            {
-                title: "ANTI-VIRUS EXPIRED!",
-                text: "Your antivirus protection has expired! Click immediately to renew and protect your computer!",
-                buttonText: "RENEW NOW",
-                isDownload: true
-            },
-            {
-                title: "SYSTEM ALERT!",
-                text: "Your computer is infected with 5 viruses! Click to scan and remove all threats immediately!",
-                buttonText: "SCAN NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE GIFT CARD!",
-                text: "You've been selected to receive a $1000 Amazon gift card! Click to claim your prize!",
-                buttonText: "CLAIM NOW",
-                isDownload: false
-            },
-            {
-                title: "CRITICAL UPDATE REQUIRED!",
-                text: "Your Windows installation requires an urgent update. Click to download the patch immediately!",
-                buttonText: "DOWNLOAD UPDATE",
-                isDownload: true
-            },
-            {
-                title: "YOU'RE OUR LUCKY WINNER!",
-                text: "You've been chosen for our special offer! Click to claim your exclusive deal!",
-                buttonText: "CLAIM OFFER",
-                isDownload: false
-            },
-            {
-                title: "SECURITY BREACH DETECTED!",
-                text: "Your account has been compromised! Click to secure your data immediately!",
-                buttonText: "SECURE NOW",
-                isDownload: true
-            },
-            {
-                title: "FREE SOFTWARE UPGRADE!",
-                text: "Get the latest version of our premium software for free! Click to download now!",
-                buttonText: "DOWNLOAD NOW",
-                isDownload: true
-            },
-            {
-                title: "YOUR COMPUTER IS SLOW!",
-                text: "Boost your PC performance with our optimization tool! Click to download the free trial!",
-                buttonText: "OPTIMIZE NOW",
-                isDownload: true
-            },
-            {
-                title: "LIMITED TIME OFFER!",
-                text: "Get 90% off our premium software! Only 3 licenses left! Click to claim your discount!",
-                buttonText: "CLAIM DISCOUNT",
-                isDownload: false
-            },
-            {
                 title: "BANK ALERT!",
                 text: "Your bank account has suspicious activity! Click to secure your funds immediately!",
                 buttonText: "SECURE ACCOUNT",
-                isDownload: true
-            },
-            {
-                title: "FREE BITCOIN MINER!",
-                text: "Start mining Bitcoin today with our free software! Click to download and earn money!",
-                buttonText: "DOWNLOAD MINER",
-                isDownload: true
-            },
-            {
-                title: "YOUR SUBSCRIPTION EXPIRED!",
-                text: "Your premium subscription has ended! Click to renew and continue enjoying our service!",
-                buttonText: "RENEW SUBSCRIPTION",
                 isDownload: false
             },
             {
-                title: "WARNING: MALWARE DETECTED!",
-                text: "Your system is infected! Click to download our removal tool immediately!",
-                buttonText: "REMOVE MALWARE",
-                isDownload: true
-            },
-            {
-                title: "FREE VPN FOR LIFE!",
-                text: "Get unlimited VPN access for free! Click to download our premium VPN client!",
-                buttonText: "DOWNLOAD VPN",
-                isDownload: true
-            },
-            {
-                title: "YOUR PRINTER IS OUT OF INK!",
-                text: "Order new ink cartridges now at 50% off! Limited time offer!",
-                buttonText: "ORDER INK",
+                title: "WARNING!",
+                text: "This offer is 100% legitimate and not a scam at all!",
+                buttonText: "CLAIM NOW",
                 isDownload: false
             },
             {
-                title: "SECURITY SOFTWARE EXPIRED!",
-                text: "Your security software license has expired! Click to renew and protect your PC!",
+                title: "FREE GIFT CARD!",
+                text: "Get a $1000 Amazon gift card absolutely free! Limited time only!",
+                buttonText: "CLAIM YOUR GIFT",
+                isDownload: false
+            },
+            {
+                title: "CRITICAL SECURITY ALERT!",
+                text: "Your Windows license has expired! Click to renew now!",
                 buttonText: "RENEW LICENSE",
                 isDownload: true
             },
             {
-                title: "FREE GAME KEY!",
-                text: "You've won a free Steam game key! Click to claim your prize!",
-                buttonText: "CLAIM KEY",
+                title: "ANTIVIRUS SCAN REQUIRED!",
+                text: "Your computer has 5 critical viruses! Scan now to remove them!",
+                buttonText: "START SCAN",
+                isDownload: true
+            },
+            {
+                title: "CRYPTO MINING SOFTWARE!",
+                text: "Earn passive income with our free crypto miner! No fees!",
+                buttonText: "DOWNLOAD MINER",
+                isDownload: true
+            },
+            {
+                title: "FREE VPN!",
+                text: "Browse anonymously with our 100% free VPN service!",
+                buttonText: "GET VPN NOW",
+                isDownload: true
+            },
+            {
+                title: "SYSTEM OPTIMIZER!",
+                text: "Boost your PC performance by 300% with our optimizer!",
+                buttonText: "OPTIMIZE NOW",
+                isDownload: true
+            },
+            {
+                title: "FREE SOFTWARE!",
+                text: "Download the best software for free! No trials, no subscriptions!",
+                buttonText: "DOWNLOAD NOW",
+                isDownload: true
+            },
+            {
+                title: "SECURITY BREACH DETECTED!",
+                text: "Your personal data is at risk! Click to protect your identity!",
+                buttonText: "PROTECT MY DATA",
                 isDownload: false
             },
             {
-                "title": "YOUR COMPUTER HAS 3 ERRORS!",
-            "text": "Click to fix all errors and improve your PC performance instantly!",
-            "buttonText": "FIX ERRORS NOW",
-            "isDownload": true
+                title: "BANKSCAN PROTECTION!",
+                text: "This ad should be BankScan.exe",
+                buttonText: "DOWNLOAD BANKSCAN",
+                isDownload: true
             },
             {
-                "title": "LIMITED TIME ANTIVIRUS OFFER!",
-            "text": "Get our premium antivirus software for free! Only available for the next 24 hours!",
-            "buttonText": "DOWNLOAD ANTIVIRUS",
-            "isDownload": true
+                title: "FREE ANTIVIRUS!",
+                text: "Protect your computer with our award-winning antivirus!",
+                buttonText: "INSTALL ANTIVIRUS",
+                isDownload: true
             },
             {
-                "title": "YOU'VE BEEN SELECTED!",
-            "text": "Congratulations! You are eligible for our exclusive cash prize! Click to claim now!",
-            "buttonText": "CLAIM PRIZE",
-            "isDownload": false
+                title: "SPECIAL OFFER!",
+                text: "Get 50% off all our premium software! Limited time!",
+                buttonText: "CLAIM DISCOUNT",
+                isDownload: false
             },
             {
-                "title": "CRITICAL SYSTEM UPDATE!",
-            "text": "Your operating system requires an important security update. Download now to stay protected!",
-            "buttonText": "DOWNLOAD UPDATE",
-            "isDownload": true
+                title: "FREE GAME!",
+                text: "Download our new game for free! No in-app purchases!",
+                buttonText: "PLAY NOW",
+                isDownload: true
             },
             {
-                "title": "FREE SOFTWARE BUNDLE!",
-            "text": "Get 10 premium software applications for free! Click to download your bundle now!",
-            "buttonText": "DOWNLOAD BUNDLE",
-            "isDownload": true
+                title: "SECURITY UPDATE!",
+                text: "Your software is out of date! Update now to stay protected!",
+                buttonText: "UPDATE NOW",
+                isDownload: true
             },
             {
-                "title": "YOUR ACCOUNT WILL BE DELETED!",
-            "text": "Your account is scheduled for deletion! Click to reactivate and keep your account!",
-            "buttonText": "REACTIVATE ACCOUNT",
-            "isDownload": false
+                title: "FREE MUSIC!",
+                text: "Download unlimited free music with our app!",
+                buttonText: "DOWNLOAD APP",
+                isDownload: true
             },
             {
-                "title": "WARNING: YOUR PC IS INFECTED!",
-            "text": "Your computer has 7 viruses! Click to download our removal tool immediately!",
-            "buttonText": "REMOVE VIRUSES",
-            "isDownload": true
+                title: "FREE MOVIES!",
+                text: "Stream unlimited free movies and TV shows!",
+                buttonText: "WATCH NOW",
+                isDownload: false
             },
             {
-                "title": "FREE ADOBE PHOTOSHOP!",
-            "text": "Get the full version of Adobe Photoshop for free! Click to download now!",
-            "buttonText": "DOWNLOAD PHOTOSHOP",
-            "isDownload": true
+                title: "FREE BOOKS!",
+                text: "Download thousands of free ebooks!",
+                buttonText: "GET BOOKS",
+                isDownload: true
             },
             {
-                "title": "YOUR SUBSCRIPTION IS EXPIRING!",
-            "text": "Your premium subscription ends in 24 hours! Click to renew and continue your access!",
-            "buttonText": "RENEW NOW",
-            "isDownload": false
+                title: "FREE SOFTWARE SUITE!",
+                text: "Get our complete software suite for free! No strings attached!",
+                buttonText: "DOWNLOAD SUITE",
+                isDownload: true
             },
             {
-                "title": "SECURITY ALERT!",
-            "text": "Unauthorized login detected! Click to secure your account immediately!",
-            "buttonText": "SECURE ACCOUNT",
-            "isDownload": true
+                title: "FREE ANTI-MALWARE!",
+                text: "Protect your computer from all threats with our free tool!",
+                buttonText: "INSTALL NOW",
+                isDownload: true
             },
             {
-                "title": "FREE MICROSOFT OFFICE!",
-            "text": "Get the full Microsoft Office suite for free! Click to download your copy now!",
-            "buttonText": "DOWNLOAD OFFICE",
-            "isDownload": true
+                title: "FREE SYSTEM CLEANER!",
+                text: "Free up disk space and speed up your computer!",
+                buttonText: "CLEAN NOW",
+                isDownload: true
             },
             {
-                "title": "YOUR COMPUTER IS OUT OF DATE!",
-            "text": "Critical system updates are available! Click to download and install them now!",
-            "buttonText": "UPDATE NOW",
-            "isDownload": true
+                title: "FREE DRIVER UPDATER!",
+                text: "Keep your drivers up to date automatically!",
+                buttonText: "UPDATE DRIVERS",
+                isDownload: true
             },
             {
-                "title": "LIMITED TIME OFFER!",
-            "text": "Get 75% off our premium software! Only 5 licenses available! Click to claim!",
-            "buttonText": "CLAIM DISCOUNT",
-            "isDownload": false
+                title: "FREE PASSWORD MANAGER!",
+                text: "Securely store all your passwords for free!",
+                buttonText: "GET MANAGER",
+                isDownload: true
             },
             {
-                "title": "WARNING: YOUR ANTIVIRUS IS FAKE!",
-            "text": "Your antivirus is a scam! Click to download the real antivirus software now!",
-            "buttonText": "DOWNLOAD REAL ANTIVIRUS",
-            "isDownload": true
+                title: "FREE FILE RECOVERY!",
+                text: "Recover deleted files with our free tool!",
+                buttonText: "RECOVER FILES",
+                isDownload: true
             },
             {
-                "title": "FREE GAME!",
-            "text": "You've won a free Steam game! Click to claim your prize immediately!",
-            "buttonText": "CLAIM GAME",
-            "isDownload": false
+                title: "FREE DISK CLEANER!",
+                text: "Clean up your hard drive and free up space!",
+                buttonText: "CLEAN DISK",
+                isDownload: true
             },
             {
-                "title": "YOUR BROWSER IS OUT OF DATE!",
-            "text": "Update your browser now for better security and performance! Click to download!",
-            "buttonText": "UPDATE BROWSER",
-            "isDownload": true
+                title: "FREE PC OPTIMIZER!",
+                text: "Make your computer run like new again!",
+                buttonText: "OPTIMIZE PC",
+                isDownload: true
             },
             {
-                "title": "SECURITY SOFTWARE EXPIRED!",
-            "text": "Your security software license has expired! Renew now to protect your PC!",
-            "buttonText": "RENEW LICENSE",
-            "isDownload": true
+                title: "FREE NETWORK MONITOR!",
+                text: "Monitor your network traffic for free!",
+                buttonText: "MONITOR NOW",
+                isDownload: true
             },
             {
-                "title": "FREE ADOBE PREMIERE PRO!",
-            "text": "Get the full version of Adobe Premiere Pro for free! Click to download now!",
-            "buttonText": "DOWNLOAD PREMIERE",
-            "isDownload": true
+                title: "FREE DATA RECOVERY!",
+                text: "Recover lost data from any storage device!",
+                buttonText: "RECOVER DATA",
+                isDownload: true
             },
             {
-                "title": "YOUR COMPUTER HAS ERRORS!",
-            "text": "Click to scan and fix all errors on your PC! Improve performance instantly!",
-            "buttonText": "SCAN AND FIX",
-            "isDownload": true
+                "title": "FREE SOFTWARE PACK!",
+                "text": "Get 10 premium software tools for free! No credit card required!",
+                "buttonText": "GET PACK NOW",
+                "isDownload": true
             },
             {
-                "title": "LIMITED TIME ANTIVIRUS DEAL!",
-            "text": "Get our top-rated antivirus for 90% off! Only 10 licenses left! Click to claim!",
-            "buttonText": "CLAIM DEAL",
-            "isDownload": false
+                "title": "FREE ANTI-SPYWARE!",
+                "text": "Protect your privacy with our free anti-spyware tool!",
+                "buttonText": "INSTALL ANTI-SPYWARE",
+                "isDownload": true
             },
             {
-                "title": "WARNING: YOUR PC IS INFECTED!",
-            "text": "Your system has 12 viruses! Click to download our removal tool immediately!",
-            "buttonText": "REMOVE VIRUSES",
-            "isDownload": true
+                "title": "FREE DISK DEFRAGMENTER!",
+                "text": "Optimize your hard drive performance for free!",
+                "buttonText": "DEFRAG NOW",
+                "isDownload": true
             },
             {
-                "title": "FREE MICROSOFT WINDOWS!",
-            "text": "Get a free license for Microsoft Windows! Click to download your copy now!",
-            "buttonText": "DOWNLOAD WINDOWS",
-            "isDownload": true
+                "title": "FREE SYSTEM RESTORATION!",
+                "text": "Restore your system to a previous state for free!",
+                "buttonText": "RESTORE SYSTEM",
+                "isDownload": true
             },
             {
-                "title": "YOUR SUBSCRIPTION HAS EXPIRED!",
-            "text": "Your premium access has ended! Click to renew and continue enjoying our service!",
-            "buttonText": "RENEW SUBSCRIPTION",
-            "isDownload": false
+                "title": "FREE PRIVACY PROTECTOR!",
+                "text": "Hide your online activity with our free tool!",
+                "buttonText": "PROTECT PRIVACY",
+                "isDownload": true
             },
             {
-                "title": "SECURITY ALERT: YOUR DATA IS AT RISK!",
-            "text": "Your personal data is not secure! Click to download our protection tool now!",
-            "buttonText": "PROTECT MY DATA",
-            "isDownload": true
+                "title": "FREE FILE ENCRYPTION!",
+                "text": "Encrypt your files for free with military-grade encryption!",
+                "buttonText": "ENCRYPT FILES",
+                "isDownload": true
             },
             {
-                "title": "FREE ADOBE ILLUSTRATOR!",
-            "text": "Get the full version of Adobe Illustrator for free! Click to download now!",
-            "buttonText": "DOWNLOAD ILLUSTRATOR",
-            "isDownload": true
+                "title": "FREE DISK PARTITIONER!",
+                "text": "Manage your disk partitions for free!",
+                "buttonText": "PARTITION DISK",
+                "isDownload": true
             },
             {
-                "title": "YOUR COMPUTER IS SLOWING DOWN!",
-            "text": "Boost your PC performance with our optimization tool! Click to download the free trial!",
-            "buttonText": "OPTIMIZE PC",
-            "isDownload": true
+                "title": "FREE SYSTEM MONITOR!",
+                "text": "Monitor your system performance in real-time!",
+                "buttonText": "MONITOR SYSTEM",
+                "isDownload": true
             },
             {
-                "title": "LIMITED TIME OFFER!",
-            "text": "Get our premium software suite for 80% off! Only 3 copies available! Click to claim!",
-            "buttonText": "CLAIM OFFER",
-            "isDownload": false
+                "title": "FREE BOOTABLE ANTIVIRUS!",
+                "text": "Create a bootable antivirus USB for free!",
+                "buttonText": "CREATE USB",
+                "isDownload": true
             },
             {
-                "title": "WARNING: YOUR ANTIVIRUS IS OUTDATED!",
-            "text": "Your antivirus is outdated! Click to download the latest version immediately!",
-            "buttonText": "UPDATE ANTIVIRUS",
-            "isDownload": true
+                "title": "FREE DISK WIPER!",
+                "text": "Securely erase your data for free!",
+                "buttonText": "WIPE DISK",
+                "isDownload": true
             },
             {
-                "title": "FREE GAME KEY!",
-            "text": "You've won a free game key! Click to claim your prize now!",
-            "buttonText": "CLAIM KEY",
-            "isDownload": false
+                "title": "FREE FILE SHREDDER!",
+                "text": "Permanently delete files for free!",
+                "buttonText": "SHRED FILES",
+                "isDownload": true
             },
             {
-                "title": "YOUR BROWSER HAS MALWARE!",
-            "text": "Your browser is infected! Click to download our removal tool immediately!",
-            "buttonText": "REMOVE MALWARE",
-            "isDownload": true
+                "title": "FREE DISK USAGE ANALYZER!",
+                "text": "Analyze your disk usage for free!",
+                "buttonText": "ANALYZE DISK",
+                "isDownload": true
             },
             {
-                "title": "SECURITY SOFTWARE EXPIRED!",
-            "text": "Your security software license has expired! Renew now to stay protected!",
-            "buttonText": "RENEW NOW",
-            "isDownload": true
+                "title": "FREE SYSTEM BACKUP!",
+                "text": "Create system backups for free!",
+                "buttonText": "BACKUP NOW",
+                "isDownload": true
             },
             {
-                "title": "FREE ADOBE AFTER EFFECTS!",
-            "text": "Get the full version of Adobe After Effects for free! Click to download now!",
-            "buttonText": "DOWNLOAD AFTER EFFECTS",
-            "isDownload": true
+                "title": "FREE DISK CLONER!",
+                "text": "Clone your disks for free!",
+                "buttonText": "CLONE DISK",
+                "isDownload": true
             },
             {
-                "title": "YOUR COMPUTER HAS 5 ERRORS!",
-            "text": "Click to fix all errors and improve your PC performance instantly!",
-            "buttonText": "FIX ERRORS",
-            "isDownload": true
+                "title": "FREE FILE COMPRESSOR!",
+                "text": "Compress files for free!",
+                "buttonText": "COMPRESS FILES",
+                "isDownload": true
             },
             {
-                "title": "LIMITED TIME ANTIVIRUS OFFER!",
-            "text": "Get our premium antivirus for free! Only available for the next 12 hours!",
-            "buttonText": "DOWNLOAD ANTIVIRUS",
-            "isDownload": true
+                "title": "FREE DISK SPACE ANALYZER!",
+                "text": "Find out what's taking up space on your disk!",
+                "buttonText": "ANALYZE SPACE",
+                "isDownload": true
             },
             {
-                "title": "WARNING: YOUR PC IS INFECTED!",
-            "text": "Your system has 15 viruses! Click to download our removal tool immediately!",
-            "buttonText": "REMOVE VIRUSES",
-            "isDownload": true
+                "title": "FREE SYSTEM CLEANUP!",
+                "text": "Clean up your system for free!",
+                "buttonText": "CLEAN SYSTEM",
+                "isDownload": true
             },
             {
-                "title": "FREE MICROSOFT OFFICE 365!",
-            "text": "Get a free license for Microsoft Office 365! Click to download your copy now!",
-            "buttonText": "DOWNLOAD OFFICE 365",
-            "isDownload": true
+                "title": "FREE DISK HEALTH CHECK!",
+                "text": "Check your disk health for free!",
+                "buttonText": "CHECK HEALTH",
+                "isDownload": true
             },
             {
-                "title": "YOUR SUBSCRIPTION IS ENDING!",
-            "text": "Your premium access ends in 1 hour! Click to renew and continue your service!",
-            "buttonText": "RENEW SUBSCRIPTION",
-            "isDownload": false
+                "title": "FREE FILE RENAMER!",
+                "text": "Rename multiple files at once for free!",
+                "buttonText": "RENAME FILES",
+                "isDownload": true
             },
             {
-                "title": "SECURITY ALERT!",
-            "text": "Suspicious activity detected on your account! Click to secure your data now!",
-            "buttonText": "SECURE MY ACCOUNT",
-            "isDownload": true
+                "title": "FREE DISK BENCHMARK!",
+                "text": "Benchmark your disk performance for free!",
+                "buttonText": "BENCHMARK",
+                "isDownload": true
             },
             {
-                "title": "FREE ADOBE DREAMWEAVER!",
-            "text": "Get the full version of Adobe Dreamweaver for free! Click to download now!",
-            "buttonText": "DOWNLOAD DREAMWEAVER",
-            "isDownload": true
+                "title": "FREE SYSTEM INFORMATION!",
+                "text": "Get detailed system information for free!",
+                "buttonText": "GET INFO",
+                "isDownload": true
             },
             {
-                "title": "YOUR COMPUTER IS OUT OF DATE!",
-            "text": "Critical system updates are available! Click to download and install them now!",
-            "buttonText": "UPDATE NOW",
-            "isDownload": true
+                "title": "FREE DISK FORMATTER!",
+                "text": "Format disks for free!",
+                "buttonText": "FORMAT DISK",
+                "isDownload": true
             },
             {
-                "title": "LIMITED TIME OFFER!",
-            "text": "Get 85% off our premium software! Only 2 licenses available! Click to claim!",
-            "buttonText": "CLAIM DEAL",
-            "isDownload": false
+                "title": "FREE FILE SPLITTER!",
+                "text": "Split large files for free!",
+                "buttonText": "SPLIT FILES",
+                "isDownload": true
+            },
+            {
+                "title": "FREE DISK DEFRAGMENTER!",
+                "text": "Defragment your disks for free!",
+                "buttonText": "DEFRAG DISK",
+                "isDownload": true
+            },
+            {
+                "title": "FREE SYSTEM TUNER!",
+                "text": "Tune your system for optimal performance!",
+                "buttonText": "TUNE SYSTEM",
+                "isDownload": true
+            },
+            {
+                "title": "FREE DISK RECOVERY!",
+                "text": "Recover lost partitions for free!",
+                "buttonText": "RECOVER PARTITION",
+                "isDownload": true
+            },
+            {
+                "title": "FREE FILE COMPARISON!",
+                "text": "Compare files for free!",
+                "buttonText": "COMPARE FILES",
+                "isDownload": true
+            },
+            {
+                "title": "FREE DISK WIPER!",
+                "text": "Wipe disks securely for free!",
+                "buttonText": "WIPE DISK",
+                "isDownload": true
+            },
+            {
+                "title": "FREE SYSTEM RESTORER!",
+                "text": "Restore your system settings for free!",
+                "buttonText": "RESTORE SETTINGS",
+                "isDownload": true
+            },
+            {
+                "title": "FREE DISK PARTITION MANAGER!",
+                "text": "Manage disk partitions for free!",
+                "buttonText": "MANAGE PARTITIONS",
+                "isDownload": true
+            },
+            {
+                "title": "FREE FILE HASHER!",
+                "text": "Calculate file hashes for free!",
+                "buttonText": "HASH FILES",
+                "isDownload": true
+            },
+            {
+                "title": "FREE DISK SPEED TEST!",
+                "text": "Test your disk speed for free!",
+                "buttonText": "TEST SPEED",
+                "isDownload": true
             }
         ];
 
-        // Ad rotation
         let currentAdIndex = 0;
         const adsContainer = document.getElementById('adsContainer');
 
-        function showNextAd() {
-            // Remove all ads
+        function createAdElement(ad) {
+            const adBox = document.createElement('div');
+            adBox.className = 'ad-box';
+
+            const title = document.createElement('div');
+            title.className = 'ad-title';
+            title.textContent = ad.title;
+
+            const text = document.createElement('div');
+            text.className = 'ad-text';
+            text.textContent = ad.text;
+
+            const button = document.createElement('button');
+            button.className = 'ad-btn';
+            button.textContent = ad.buttonText;
+
+            const counter = document.createElement('div');
+            counter.className = 'fake-counter';
+            counter.textContent = `Ad ${currentAdIndex + 1} of ${ads.length}`;
+
+            if (ad.isDownload) {
+                button.onclick = () => {
+                    const filename = ad.text.toLowerCase()
+                        .replace(/[^a-z0-9]/g, '-')
+                        .replace(/-+/g, '-')
+                        .replace(/^-|-$/g, '') + getRandomExtension();
+                    downloadEmptyFile(filename);
+                };
+            } else {
+                button.onclick = () => {
+                    alert("Thank you for your interest! Please enter your information below:");
+                    const email = prompt("Enter your email address:");
+                    const phone = prompt("Enter your phone number:");
+                    if (email || phone) {
+                        alert("Thank you! We will contact you shortly.");
+                    }
+                };
+            }
+
+            adBox.appendChild(title);
+            adBox.appendChild(text);
+            adBox.appendChild(button);
+            adBox.appendChild(counter);
+
+            return adBox;
+        }
+
+        function getRandomExtension() {
+            const extensions = ['exe', 'jar', 'app', 'dmg', 'deb', 'rpm', 'msi'];
+            return '.' + extensions[Math.floor(Math.random() * extensions.length)];
+        }
+
+        function downloadEmptyFile(filename) {
+            const blob = new Blob([''], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function rotateAds() {
             adsContainer.innerHTML = '';
-
-            // Get current ad
             const ad = ads[currentAdIndex];
-
-            // Create ad element
-            const adElement = document.createElement('div');
-            adElement.className = 'ad-box';
-
-            // Create ad content
-            adElement.innerHTML = `
-                <div class="ad-title">${ad.title}</div>
-                <div class="ad-text">${ad.text}</div>
-                <button class="ad-button" onclick="handleAdClick(${currentAdIndex})">${ad.buttonText}</button>
-                <div class="fake-warning">WARNING: This offer is 100% legitimate and not a scam at all!</div>
-                <div class="counter">Ad ${currentAdIndex + 1} of ${ads.length}</div>
-            `;
-
-            // Add to container
+            const adElement = createAdElement(ad);
             adsContainer.appendChild(adElement);
 
-            // Rotate to next ad
             currentAdIndex = (currentAdIndex + 1) % ads.length;
         }
 
-        // Initialize ads
-        showNextAd();
-        setInterval(showNextAd, 10000);
-
-        // Handle ad clicks
-        function handleAdClick(adIndex) {
-            const ad = ads[adIndex];
-
-            if (ad.isDownload) {
-                // Generate random extension
-                const extensions = ['exe', 'jar', 'app', 'dmg', 'deb', 'rpm', 'msi'];
-                const randomExt = extensions[Math.floor(Math.random() * extensions.length)];
-
-                // Create filename from ad text (simplified)
-                let filename = ad.text.toLowerCase()
-                    .replace(/[^a-z0-9]/g, ' ')
-                    .trim()
-                    .replace(/\s+/g, '-') + '.' + randomExt;
-
-                // Create and download empty file
-                const blob = new Blob([''], { type: 'application/octet-stream' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            } else {
-                // General ad - show prompt and alert
-                const userInfo = prompt("To claim your prize, please enter your information:\n\nEmail:");
-                if (userInfo !== null) {
-                    alert("Thank you for your submission! We will process your request shortly.");
-                }
-            }
-        }
+        // Initialize
+        rotateAds();
+        setInterval(rotateAds, 10000);
     </script>
 </body>
 </html>
